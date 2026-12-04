@@ -651,316 +651,90 @@
         </div>
     </footer>
 
+    <!-- ================= MODAL DE CONFIRMAÇÃO / ERRO DE SUBMISSÃO ================= -->
+    <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleModalBackdropClick(event)">
+        <div id="feedback-modal-card" class="fade-panel bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center relative">
+            <!-- Ícone de Sucesso -->
+            <div id="modal-icon-success" class="w-16 h-16 rounded-full bg-emerald-100 text-forest-900 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <!-- Ícone de Erro -->
+            <div id="modal-icon-error" class="hidden w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+            </div>
+
+            <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mb-2">
+                Pré-inscrição submetida com sucesso!
+            </h3>
+
+            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">
+                Os teus dados foram registados na lista de acesso prioritário da FaltaUm. Entraremos em contacto contigo em breve!
+            </p>
+
+            <button 
+                type="button" 
+                id="modal-action-btn"
+                onclick="closeFeedbackModal()"
+                class="w-full py-3.5 px-6 rounded-2xl bg-forest-900 hover:bg-forest-800 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition-all">
+                Entendido
+            </button>
+        </div>
+    </div>
+
     <!-- ================= LÓGICA INTERATIVA (JS) ================= -->
     <script>
         /**
          * CONFIGURAÇÃO PRIVADA DE RECOLHA DE DADOS E VÍDEO (APENAS PARA OS CRIADORES)
-         * 1. FORM_ENDPOINT_URL: Cola aqui o teu endpoint do Formspree (ex: "https://formspree.io/f/xxxxxxxx")
-         *    ou o URL de Web App do Google Apps Script ligado ao vosso Google Sheets privado.
-         * 2. VIDEO_URL: Cola um link direto (.mp4, YouTube ou Vimeo) se quiseres que o vídeo
-         *    carregue automaticamente para todos os visitantes.
          */
         const FORM_ENDPOINT_URL = "https://formspree.io/f/mgaywpjw";
         const VIDEO_URL = "";
 
         // Fonte atual do vídeo único
         let activeVideoUrl = VIDEO_URL;
+        let lastModalState = null; // { type: 'success' | 'error', customDetail?: string }
 
         // ================= DICIONÁRIO BILINGUE (PT / EN) =================
         let currentLang = 'pt';
-
-        const i18n = {
-            pt: {
-                pageTitle: 'FaltaUm — Menos chamadas. Mais futebol.',
-                nav: {
-                    tagline: 'Reservas & Suplentes • Plataforma Global',
-                    home: 'Início',
-                    more: 'Saber Mais',
-                    cta: 'Pré-Inscrever'
-                },
-                hero: {
-                    badge: 'Acesso Prioritário • Qualquer Cidade ou País',
-                    title: 'Menos chamadas.<br class="sm:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-forest-900 to-emerald-600">Mais futebol.</span>',
-                    subtitle: 'Compara pisos, preços e horários em segundos, confirma jogadores num clique e recruta suplentes de última hora — ou rentabiliza as horas livres do teu recinto em qualquer cidade.',
-                    ctaPrimary: 'Garantir Acesso Prioritário',
-                    ctaSecondary: 'Saber Mais'
-                },
-                video: {
-                    header: 'Vê como funciona em 30 segundos',
-                    configBtn: 'Carregar Vídeo (MP4 / Link)',
-                    localLabel: '1. Selecionar ficheiro MP4 do dispositivo:',
-                    localBtn: 'Escolher ficheiro de vídeo (.mp4)',
-                    urlLabel: '2. Ou colar link YouTube / Vimeo / MP4:',
-                    applyBtn: 'Aplicar',
-                    pill: 'FaltaUm • 29s',
-                    coverTitle: 'Demonstração Rápida • FaltaUm',
-                    coverDesc: 'Clica para ver como acabar com as chamadas para marcar campos e garantir que o jogo acontece mesmo.',
-                    closeBtn: '✕ Fechar',
-                    footer: 'Demonstração • FaltaUm',
-                    nextBtn: 'Seguinte →',
-                    stepBadge: (curr, total) => `Passo ${curr} de ${total}`,
-                    slides: [
-                        {
-                            title: 'Acabaram-se as chamadas sem resposta',
-                            desc: 'Deixa de perder meia hora ao telefone à procura de um campo livre para jogar com os teus amigos.'
-                        },
-                        {
-                            title: 'Compara pisos, preços e horários',
-                            desc: 'Vê num só ecrã os recintos disponíveis, o tipo de relvado e o valor por hora em tempo real.'
-                        },
-                        {
-                            title: 'Suplentes à última hora & Confirmação',
-                            desc: 'Desistiu alguém? Dispara um alerta à comunidade local da FaltaUm e garante que o jogo acontece mesmo.'
-                        },
-                        {
-                            title: 'Menos chamadas. Mais futebol.',
-                            desc: 'Faz já a tua pré-inscrição abaixo para garantires acesso prioritário no lançamento da FaltaUm!'
-                        }
-                    ]
-                },
-                form: {
-                    badge: 'Pré-Inscrição Gratuita',
-                    title: 'Pré-Inscrição',
-                    subtitle: 'Garante acesso prioritário assim que abrirmos na tua zona.',
-                    profileLabel: 'O teu perfil',
-                    profilePlayer: 'Jogador',
-                    profileManager: 'Gestor de Campo',
-                    nameLabel: 'Nome completo',
-                    namePlaceholder: 'Ex: Duarte Silva',
-                    emailLabel: 'Email',
-                    emailPlaceholder: 'Ex: duarte@email.com',
-                    submitBtn: 'Garantir Acesso Prioritário',
-                    submittingBtn: 'A registar...',
-                    privacyNote: 'Os teus dados são confidenciais e usados apenas para o acesso prioritário ao lançamento da FaltaUm.',
+// ... existing code ... -->
                     errName: 'Por favor, indica o teu nome completo.',
                     errEmail: 'Por favor, insere um endereço de email válido.',
-                    errNetwork: 'Não foi possível enviar o pedido neste momento. Tenta novamente.',
+                    errNetwork: 'Não foi possível enviar o pedido neste momento. Verifica a tua ligação à internet e tenta novamente.',
                     successTitle: 'Pré-inscrição confirmada na FaltaUm!',
                     successDesc: 'Obrigado! Entraremos em contacto contigo assim que o acesso prioritário abrir.',
                     resetBtn: '+ Registar outro contacto',
                     summaryProfile: 'Perfil:',
                     summaryName: 'Nome:',
-                    summaryEmail: 'Email:'
+                    summaryEmail: 'Email:',
+                    modalSuccessTitle: 'Pré-inscrição submetida com sucesso!',
+                    modalSuccessDesc: 'Os teus dados foram registados na lista de acesso prioritário da FaltaUm. Entraremos em contacto contigo em breve!',
+                    modalSuccessBtn: 'Entendido',
+                    modalErrorTitle: 'Não foi possível concluir a submissão',
+                    modalErrorBtn: 'Tentar novamente'
                 },
                 more: {
-                    backBtn: '← Voltar ao Início',
-                    title: 'Como funciona a FaltaUm',
-                    subtitle: 'Uma rede social utilitária pensada para garantir que o jogo acontece mesmo — ligando jogadores, organizadores e recintos desportivos em qualquer parte do mundo.',
-                    tabPlayer: 'Jogadores & Organizadores',
-                    tabManager: 'Gestores de Campos',
-                    playerBadge: 'Experiência para Jogadores & Organizadores',
-                    playerHeading: 'Do pedido ao apito inicial sem caos nos grupos de mensagens.',
-                    p1Title: 'Disponibilidade em Tempo Real',
-                    p1Desc: 'Consulta instantaneamente os horários livres perto de ti, sem precisares de ligar para vários recintos nem esperar horas por resposta.',
-                    p2Title: 'Comparação Transparente de Piso e Preço',
-                    p2Desc: 'Compara facilmente relvado sintético, indoor ou outdoor, balneários, estacionamento e valor por hora antes de decidires.',
-                    p3Title: 'Confirmação WhatsApp & Pagamento Digital',
-                    p3Desc: 'Submete o pedido num clique e recebe a confirmação diretamente no WhatsApp com ligação direta para sinalização por MB WAY ou pagamento digital.',
-                    p4Title: 'Alerta de Suplentes de Última Hora',
-                    p4Desc: 'Desistiu alguém a duas horas do jogo? Ativa um alerta para jogadores disponíveis na tua zona completarem a equipa e salvarem a partida.',
-                    pFlowHeader: 'Resumo do processo em 3 passos',
-                    pStep1Title: 'Filtra e compara',
-                    pStep1Desc: 'Escolhe modalidade (Futebol 5 ou 7), data, hora e tipo de piso.',
-                    pStep2Title: 'Reserva num clique',
-                    p2Desc: 'Recebe confirmação imediata e dados para sinalizar sem fricção.',
-                    pStep3Title: 'Joga sem imprevistos',
-                    pStep3Desc: 'Recruta suplentes facilmente se faltar alguém e entra em campo.',
-                    managerBadge: 'Solução para Gestores & Proprietários de Recintos',
-                    managerHeading: 'Digitaliza o calendário e transforma horas vazias em receita.',
-                    m1Title: 'Ocupação de Horários Mortos',
-                    m1Desc: 'Expõe os horários com menor procura a uma comunidade ativa de equipas locais e aumenta a taxa de ocupação semanal.',
-                    m2Title: 'Painel de Gestão Centralizado',
-                    m2Desc: 'Gere reservas recorrentes e pontuais num calendário web intuitivo, eliminando folhas de papel e chamadas repetitivas.',
-                    m3Title: 'Redução de Faltas e Cancelamentos',
-                    m3Desc: 'Sinalização simplificada via MB WAY / pagamento digital e mecanismo de compromisso que protege o recinto contra desmarcações em cima da hora.',
-                    m4Title: 'Adesão Simples e Escalável',
-                    m4Desc: 'Sem instalações complexas. Configura os teus campos em minutos e começa a receber pedidos organizados de equipas prontas a jogar.',
-                    mFlowHeader: 'Como integrar o teu recinto',
-                    mStep1Title: 'Publica os teus campos',
-                    mStep1Desc: 'Define preços, pisos, horários disponíveis e regras de reserva.',
-                    mStep2Title: 'Recebe pedidos validados',
-                    mStep2Desc: 'Menos interrupções telefónicas e histórico organizado de clientes.',
-                    mStep3Title: 'Maximiza a faturação',
-                    mStep3Desc: 'Preenche vagas livres com a ajuda da comunidade local de jogadores.',
-                    ctaBoxTitle: 'Pronto para experimentar?',
-                    ctaBoxDesc: 'Vê o vídeo demonstrativo ou faz já a tua pré-inscrição gratuita para teres acesso prioritário no lançamento.',
-                    watchVideoBtn: '▶ Ver Vídeo',
-                    preRegBtn: 'Quero Pré-Inscrever-me →'
-                },
-                footer: {
-                    slogan: 'Menos chamadas. Mais futebol.',
-                    rights: '© 2026 FaltaUm — Todos os direitos reservados',
-                    privacy: 'Os teus dados são confidenciais e usados apenas para o acesso prioritário ao lançamento.'
-                }
-            },
-            en: {
-                pageTitle: 'FaltaUm — Fewer calls. More football.',
-                nav: {
-                    tagline: 'Bookings & Substitutes • Global Platform',
-                    home: 'Home',
-                    more: 'Learn More',
-                    cta: 'Pre-Register'
-                },
-                hero: {
-                    badge: 'Priority Access • Any City or Country',
-                    title: 'Fewer calls.<br class="sm:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-forest-900 to-emerald-600">More football.</span>',
-                    subtitle: 'Compare surfaces, prices, and schedules in seconds, confirm players in one click, and recruit last-minute substitutes — or fill idle hours at your venue anywhere in the world.',
-                    ctaPrimary: 'Get Priority Access',
-                    ctaSecondary: 'Learn More'
-                },
-                video: {
-                    header: 'See how it works in 30 seconds',
-                    configBtn: 'Load Video (MP4 / Link)',
-                    localLabel: '1. Select an MP4 file from your device:',
-                    localBtn: 'Choose video file (.mp4)',
-                    urlLabel: '2. Or paste YouTube / Vimeo / MP4 link:',
-                    applyBtn: 'Apply',
-                    pill: 'FaltaUm • 29s',
-                    coverTitle: 'Quick Demo • FaltaUm',
-                    coverDesc: 'Click to see how to end phone calls for pitch bookings and ensure every match goes ahead.',
-                    closeBtn: '✕ Close',
-                    footer: 'Demo • FaltaUm',
-                    nextBtn: 'Next →',
-                    stepBadge: (curr, total) => `Step ${curr} of ${total}`,
-                    slides: [
-                        {
-                            title: 'No more unanswered phone calls',
-                            desc: 'Stop wasting half an hour calling around trying to find an available pitch for your friends.'
-                        },
-                        {
-                            title: 'Compare surfaces, prices & slots',
-                            desc: 'See available venues, turf types, and hourly rates in real time on a single screen.'
-                        },
-                        {
-                            title: 'Last-minute substitutes & Confirmation',
-                            desc: 'Someone dropped out? Send an instant alert to the local FaltaUm community so the match goes ahead.'
-                        },
-                        {
-                            title: 'Fewer calls. More football.',
-                            desc: 'Pre-register below to get priority access as soon as FaltaUm launches!'
-                        }
-                    ]
-                },
-                form: {
-                    badge: 'Free Pre-Registration',
-                    title: 'Pre-Registration',
-                    subtitle: 'Secure priority access as soon as we launch in your area.',
-                    profileLabel: 'Your profile',
-                    profilePlayer: 'Player',
-                    profileManager: 'Pitch Manager',
-                    nameLabel: 'Full name',
-                    namePlaceholder: 'e.g. Alex Taylor',
-                    emailLabel: 'Email',
-                    emailPlaceholder: 'e.g. alex@email.com',
-                    submitBtn: 'Get Priority Access',
-                    submittingBtn: 'Submitting...',
-                    privacyNote: 'Your details are confidential and used solely for priority launch access to FaltaUm.',
+// ... existing code ... -->
                     errName: 'Please enter your full name.',
                     errEmail: 'Please enter a valid email address.',
-                    errNetwork: 'Could not submit your request right now. Please try again.',
+                    errNetwork: 'Could not submit your request right now. Please check your internet connection and try again.',
                     successTitle: 'Pre-registration confirmed on FaltaUm!',
                     successDesc: 'Thank you! We will reach out as soon as priority access opens.',
                     resetBtn: '+ Register another contact',
                     summaryProfile: 'Profile:',
                     summaryName: 'Name:',
-                    summaryEmail: 'Email:'
+                    summaryEmail: 'Email:',
+                    modalSuccessTitle: 'Pre-registration submitted successfully!',
+                    modalSuccessDesc: 'Your details have been added to the FaltaUm priority access list. We will reach out to you soon!',
+                    modalSuccessBtn: 'Got it',
+                    modalErrorTitle: 'Submission failed',
+                    modalErrorBtn: 'Try again'
                 },
                 more: {
-                    backBtn: '← Back to Home',
-                    title: 'How FaltaUm works',
-                    subtitle: 'A utility social network built to make sure the game actually happens — connecting players, organizers, and sports venues anywhere in the world.',
-                    tabPlayer: 'Players & Organizers',
-                    tabManager: 'Pitch Managers',
-                    playerBadge: 'Experience for Players & Organizers',
-                    playerHeading: 'From booking request to kick-off without group chat chaos.',
-                    p1Title: 'Real-Time Availability',
-                    p1Desc: 'Instantly check open time slots near you without calling multiple venues or waiting hours for a reply.',
-                    p2Title: 'Transparent Turf & Price Comparison',
-                    p2Desc: 'Easily compare artificial turf, indoor or outdoor courts, locker rooms, parking, and hourly pricing before deciding.',
-                    p3Title: 'WhatsApp Confirmation & Digital Payment',
-                    p3Desc: 'Submit a request in one click and receive confirmation straight on WhatsApp with seamless digital deposit links.',
-                    p4Title: 'Last-Minute Substitute Alerts',
-                    p4Desc: 'A player cancelled two hours before kick-off? Trigger an alert to nearby available players to fill the spot and save the match.',
-                    pFlowHeader: 'How it works in 3 steps',
-                    pStep1Title: 'Filter and compare',
-                    pStep1Desc: 'Choose format (5-a-side or 7-a-side), date, time, and surface type.',
-                    pStep2Title: 'Book in one click',
-                    pStep2Desc: 'Get instant confirmation and friction-free deposit details.',
-                    pStep3Title: 'Play without setbacks',
-                    pStep3Desc: 'Recruit substitutes effortlessly if someone drops out and hit the pitch.',
-                    managerBadge: 'Solution for Pitch Managers & Venue Owners',
-                    managerHeading: 'Digitize your schedule and turn empty hours into revenue.',
-                    m1Title: 'Fill Off-Peak Hours',
-                    m1Desc: 'Showcase low-demand time slots to an active community of local teams and boost weekly occupancy.',
-                    m2Title: 'Centralized Management Dashboard',
-                    m2Desc: 'Manage recurring and one-off bookings in an intuitive web calendar, replacing paper notebooks and repetitive calls.',
-                    m3Title: 'Fewer No-Shows & Cancellations',
-                    m3Desc: 'Streamlined digital deposits and commitment rules that protect your venue against last-minute drop-outs.',
-                    m4Title: 'Simple, Scalable Onboarding',
-                    m4Desc: 'No complex setup. List your pitches in minutes and start receiving organized requests from ready-to-play squads.',
-                    mFlowHeader: 'How to onboard your venue',
-                    mStep1Title: 'List your pitches',
-                    mStep1Desc: 'Set hourly rates, turf types, open schedules, and booking rules.',
-                    mStep2Title: 'Receive verified requests',
-                    mStep2Desc: 'Fewer phone interruptions and an organized customer history.',
-                    mStep3Title: 'Maximize revenue',
-                    mStep3Desc: 'Fill open slots with help from the local player community.',
-                    ctaBoxTitle: 'Ready to get started?',
-                    ctaBoxDesc: 'Watch our quick demo video or pre-register for free to get priority access at launch.',
-                    watchVideoBtn: '▶ Watch Video',
-                    preRegBtn: 'Pre-Register Now →'
-                },
-                footer: {
-                    slogan: 'Fewer calls. More football.',
-                    rights: '© 2026 FaltaUm — All rights reserved',
-                    privacy: 'Your details are confidential and used solely for priority launch access.'
-                }
-            }
-        };
-
-        function resolveTranslation(lang, keyPath) {
-            return keyPath.split('.').reduce((acc, part) => acc && acc[part], i18n[lang]);
-        }
-
-        function setLanguage(lang) {
-            if (!i18n[lang]) return;
-            currentLang = lang;
-            document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
-            document.title = i18n[lang].pageTitle;
-
-            try {
-                localStorage.setItem('faltaum_lang', lang);
-            } catch (e) {}
-
-            // Atualizar botões PT | EN
-            const btnPt = document.getElementById('lang-btn-pt');
-            const btnEn = document.getElementById('lang-btn-en');
-            if (lang === 'pt') {
-                btnPt.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all bg-white text-forest-900 shadow-xs';
-                btnEn.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-slate-500 hover:text-slate-900';
-            } else {
-                btnEn.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all bg-white text-forest-900 shadow-xs';
-                btnPt.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-slate-500 hover:text-slate-900';
-            }
-
-            // Traduzir textos simples
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                const val = resolveTranslation(lang, key);
-                if (typeof val === 'string') {
-                    el.textContent = val;
-                }
-            });
-
-            // Traduzir elementos com HTML interno
-            document.querySelectorAll('[data-i18n-html]').forEach(el => {
-                const key = el.getAttribute('data-i18n-html');
-                const val = resolveTranslation(lang, key);
-                if (typeof val === 'string') {
-                    el.innerHTML = val;
-                }
-            });
-
+// ... existing code ... -->
             // Atualizar placeholders dos inputs
             document.getElementById('fullName').placeholder = i18n[lang].form.namePlaceholder;
             document.getElementById('email').placeholder = i18n[lang].form.emailPlaceholder;
@@ -969,96 +743,16 @@
             if (!document.getElementById('video-storyboard-player').classList.contains('hidden')) {
                 renderStorySlide();
             }
+
+            // Atualizar modal caso esteja aberto
+            if (lastModalState && !document.getElementById('feedback-modal').classList.contains('hidden')) {
+                renderFeedbackModal(lastModalState.type, lastModalState.customDetail);
+            }
         }
 
         // ================= NAVEGAÇÃO ENTRE ABAS PRINCIPAIS =================
         function switchMainTab(tabName, scrollToTop) {
-            const viewHome = document.getElementById('view-home');
-            const viewMore = document.getElementById('view-more');
-            const navHome = document.getElementById('nav-tab-home');
-            const navMore = document.getElementById('nav-tab-more');
-
-            if (tabName === 'home') {
-                viewHome.classList.remove('hidden');
-                viewMore.classList.add('hidden');
-                navHome.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-forest-900 shadow-xs';
-                navMore.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-            } else {
-                viewMore.classList.remove('hidden');
-                viewHome.classList.add('hidden');
-                navMore.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-forest-900 shadow-xs';
-                navHome.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-            }
-
-            if (scrollToTop) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        // Navegar diretamente para a caixa de pré-inscrição na aba Início
-        function goToPreRegistration() {
-            switchMainTab('home', false);
-            setTimeout(() => {
-                const formSection = document.getElementById('pre-inscricao');
-                if (formSection) {
-                    formSection.scrollIntoView({ behavior: 'smooth' });
-                }
-            }, 50);
-        }
-
-        // Navegar para a secção de vídeo a partir da aba Saber Mais
-        function watchVideoFromMore() {
-            switchMainTab('home', false);
-            setTimeout(() => {
-                const videoSection = document.getElementById('video-section');
-                if (videoSection) {
-                    videoSection.scrollIntoView({ behavior: 'smooth' });
-                }
-            }, 50);
-        }
-
-        // ================= CONTROLOS DAS DUAS OPÇÕES DE VÍDEO =================
-        function selectVideoAudience(audience) {
-            currentVideoAudience = audience;
-            stopStoryboardTimer();
-            resetAllVideoViews();
-            updateVideoAudienceUI();
-
-            // Se já existir vídeo configurado para esta opção, reproduz de imediato
-            if (customVideos[audience]) {
-                playVideoSource(customVideos[audience]);
-            } else {
-                document.getElementById('video-preview-fallback').classList.remove('hidden');
-            }
-        }
-
-        function updateVideoAudienceUI() {
-            const tabPlayer = document.getElementById('video-tab-player');
-            const tabManager = document.getElementById('video-tab-manager');
-            const videoDict = i18n[currentLang].video;
-            const audienceData = videoDict[currentVideoAudience];
-
-            if (currentVideoAudience === 'player') {
-                tabPlayer.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest-900 text-white shadow-xs';
-                tabPlayer.setAttribute('aria-selected', 'true');
-                tabManager.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60';
-                tabManager.setAttribute('aria-selected', 'false');
-                document.getElementById('video-config-target-label').textContent = videoDict.configTargetPlayer;
-            } else {
-                tabManager.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest-900 text-white shadow-xs';
-                tabManager.setAttribute('aria-selected', 'true');
-                tabPlayer.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-white/60';
-                tabPlayer.setAttribute('aria-selected', 'false');
-                document.getElementById('video-config-target-label').textContent = videoDict.configTargetManager;
-            }
-
-            document.getElementById('video-audience-pill').textContent = audienceData.pill;
-            document.getElementById('video-cover-title').textContent = audienceData.coverTitle;
-            document.getElementById('video-cover-desc').textContent = audienceData.coverDesc;
-            document.getElementById('story-footer-label').textContent = audienceData.footer;
-        }
-
-        function playSelectedVideo() {
+// ... existing code ... -->
         // ================= CONTROLOS DO LEITOR DE VÍDEO ÚNICO =================
         function playSelectedVideo() {
             if (activeVideoUrl) {
@@ -1067,188 +761,61 @@
                 startDemoStoryboard();
             }
         }
-
-        function toggleVideoConfig() {
-            const bar = document.getElementById('video-config-bar');
-            bar.classList.toggle('hidden');
-        }
-
-        function resetAllVideoViews() {
-            document.getElementById('video-preview-fallback').classList.add('hidden');
-            document.getElementById('video-storyboard-player').classList.add('hidden');
-            
-            const html5Player = document.getElementById('html5-video-player');
-            html5Player.pause();
-            html5Player.classList.add('hidden');
-
-            const iframePlayer = document.getElementById('iframe-video-player');
-            iframePlayer.src = '';
-            iframePlayer.classList.add('hidden');
-        }
-
-        function playVideoSource(url) {
-            stopStoryboardTimer();
-            resetAllVideoViews();
-
-            // Verificar se é YouTube
-            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            if (ytMatch && ytMatch[1]) {
-                const iframePlayer = document.getElementById('iframe-video-player');
-                iframePlayer.src = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
-                iframePlayer.classList.remove('hidden');
-                return;
-            }
-
-            // Verificar se é Vimeo
-            const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-            if (vimeoMatch && vimeoMatch[1]) {
-                const iframePlayer = document.getElementById('iframe-video-player');
-                iframePlayer.src = `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`;
-                iframePlayer.classList.remove('hidden');
-                return;
-            }
-
-            // Reproduzir como vídeo direto (.mp4 / blob URL)
-            const html5Player = document.getElementById('html5-video-player');
-            html5Player.src = url;
-            html5Player.classList.remove('hidden');
-            html5Player.play().catch(() => {});
-        }
-
-        // Carregar ficheiro MP4 local
-        function loadLocalVideo(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const fileURL = URL.createObjectURL(file);
-            activeVideoUrl = fileURL;
-            playVideoSource(fileURL);
-
-            event.target.value = '';
-            document.getElementById('video-config-bar').classList.add('hidden');
-        }
-
-        // Carregar URL externa (YouTube, Vimeo ou MP4 direto)
-        function loadExternalVideoUrl() {
-            const input = document.getElementById('video-url-input');
-            const url = input.value.trim();
-            if (!url) return;
-
-            activeVideoUrl = url;
-            playVideoSource(url);
-
-            input.value = '';
-            document.getElementById('video-config-bar').classList.add('hidden');
-        }
-
-        // Storyboard Interativo (caso abram sem carregar vídeo)
-        let currentStoryIdx = 0;
-        let storyTimer = null;
-
-        function startDemoStoryboard() {
-            resetAllVideoViews();
-            currentStoryIdx = 0;
-            renderStorySlide();
-            document.getElementById('video-storyboard-player').classList.remove('hidden');
-            
-            stopStoryboardTimer();
-            storyTimer = setInterval(() => {
-                const slides = i18n[currentLang].video.slides;
-                if (currentStoryIdx < slides.length - 1) {
-                    currentStoryIdx++;
-                    renderStorySlide();
-                } else {
-                    stopStoryboardTimer();
-                }
-            }, 3500);
-        }
-
-        function nextStorySlide() {
-            const slides = i18n[currentLang].video.slides;
-            if (currentStoryIdx < slides.length - 1) {
-                currentStoryIdx++;
-                renderStorySlide();
-            } else {
-                stopDemoStoryboard();
-                goToPreRegistration();
-            }
-        }
-
-        function renderStorySlide() {
-            const videoDict = i18n[currentLang].video;
-            const slides = videoDict.slides;
-            const slide = slides[currentStoryIdx];
-            document.getElementById('story-step-badge').textContent = videoDict.stepBadge(currentStoryIdx + 1, slides.length);
-            document.getElementById('story-step-num').textContent = currentStoryIdx + 1;
-            document.getElementById('story-title').textContent = slide.title;
-            document.getElementById('story-desc').textContent = slide.desc;
-            document.getElementById('story-progress-bar').style.width = `${((currentStoryIdx + 1) / slides.length) * 100}%`;
-        }
-
-        function stopStoryboardTimer() {
-            if (storyTimer) {
-                clearInterval(storyTimer);
-                storyTimer = null;
-            }
-        }
-
-        function stopDemoStoryboard() {
-            stopStoryboardTimer();
-            resetAllVideoViews();
-            document.getElementById('video-preview-fallback').classList.remove('hidden');
-        }
-
-        // ================= SELETOR DE PERFIL (JOGADOR VS GESTOR) =================
-        function selectAudience(role, shouldScroll) {
-            const tabPlayer = document.getElementById('tab-player');
-            const tabManager = document.getElementById('tab-manager');
-            const panelPlayer = document.getElementById('panel-player');
-            const panelManager = document.getElementById('panel-manager');
-
-            if (role === 'player') {
-                tabPlayer.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest-900 text-white shadow-sm';
-                tabPlayer.setAttribute('aria-selected', 'true');
-                
-                tabManager.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-50';
-                tabManager.setAttribute('aria-selected', 'false');
-
-                panelPlayer.classList.remove('hidden');
-                panelManager.classList.add('hidden');
-            } else {
-                tabManager.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest-900 text-white shadow-sm';
-                tabManager.setAttribute('aria-selected', 'true');
-
-                tabPlayer.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-50';
-                tabPlayer.setAttribute('aria-selected', 'false');
-
-                panelManager.classList.remove('hidden');
-                panelPlayer.classList.add('hidden');
-            }
-
-            syncFormRadio(role);
-        }
-
-        function syncFormRadio(role) {
-            const radios = document.getElementsByName('profile');
-            const cardPlayer = document.getElementById('radio-card-player');
-            const cardManager = document.getElementById('radio-card-manager');
-
-            if (role === 'player') {
-                radios[0].checked = true;
-                cardPlayer.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-forest-900 bg-emerald-50/40 transition-all';
-                cardManager.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all';
-            } else {
-                radios[1].checked = true;
-                cardManager.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-forest-900 bg-emerald-50/40 transition-all';
-                cardPlayer.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all';
-            }
-        }
-
+// ... existing code ... -->
         function syncProfileFromForm(role) {
             selectAudience(role, false);
         }
 
-        // ================= SUBMISSÃO PRIVADA DE PRÉ-INSCRIÇÕES =================
+        // ================= JANELA MODAL DE FEEDBACK (SUCESSO / ERRO) =================
+        function showFeedbackModal(type, customDetail) {
+            lastModalState = { type, customDetail };
+            renderFeedbackModal(type, customDetail);
+            document.getElementById('feedback-modal').classList.remove('hidden');
+            document.getElementById('modal-action-btn').focus();
+        }
+
+        function renderFeedbackModal(type, customDetail) {
+            const formDict = i18n[currentLang].form;
+            const iconSuccess = document.getElementById('modal-icon-success');
+            const iconError = document.getElementById('modal-icon-error');
+            const titleEl = document.getElementById('modal-title');
+            const messageEl = document.getElementById('modal-message');
+            const actionBtn = document.getElementById('modal-action-btn');
+
+            if (type === 'success') {
+                iconSuccess.classList.remove('hidden');
+                iconError.classList.add('hidden');
+                titleEl.textContent = formDict.modalSuccessTitle;
+                messageEl.textContent = formDict.modalSuccessDesc;
+                actionBtn.textContent = formDict.modalSuccessBtn;
+                actionBtn.className = 'w-full py-3.5 px-6 rounded-2xl bg-forest-900 hover:bg-forest-800 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition-all';
+            } else {
+                iconSuccess.classList.add('hidden');
+                iconError.classList.remove('hidden');
+                titleEl.textContent = formDict.modalErrorTitle;
+                messageEl.textContent = customDetail || formDict.errNetwork;
+                actionBtn.textContent = formDict.modalErrorBtn;
+                actionBtn.className = 'w-full py-3.5 px-6 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition-all';
+            }
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedback-modal').classList.add('hidden');
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target.id === 'feedback-modal') {
+                closeFeedbackModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && !document.getElementById('feedback-modal').classList.contains('hidden')) {
+                closeFeedbackModal();
+            }
+        });
+
+        // ================= SUBMISSÃO PRIVADA DE PRÉ-INSCRIÇÕES (FORMDATA) =================
         document.getElementById('lead-form').addEventListener('submit', async function(e) {
             e.preventDefault();
 
@@ -1282,45 +849,52 @@
             submitBtn.disabled = true;
             submitBtnText.textContent = formDict.submittingBtn;
 
-            const payload = {
-                service: 'FaltaUm',
-                language: currentLang.toUpperCase(),
-                submittedAt: new Date().toISOString(),
-                profile: profileKey === 'manager' ? 'Pitch Manager / Gestor de Campo' : 'Player / Jogador',
-                fullName,
-                email
-            };
+            // Construir FormData nativo para total compatibilidade com Formspree
+            const formData = new FormData();
+            formData.append('Perfil', profileKey === 'manager' ? 'Gestor de Campo / Pitch Manager' : 'Jogador / Player');
+            formData.append('Nome', fullName);
+            formData.append('Email', email);
+            formData.append('Idioma', currentLang.toUpperCase());
+            formData.append('_subject', `Nova Pré-Inscrição FaltaUm: ${fullName}`);
 
             try {
-                // Envio privado para Formspree / Google Sheets caso o endpoint esteja configurado
                 if (FORM_ENDPOINT_URL && FORM_ENDPOINT_URL.trim() !== '') {
                     const response = await fetch(FORM_ENDPOINT_URL.trim(), {
                         method: 'POST',
                         headers: {
-                            'Content-Type': 'application/json',
                             'Accept': 'application/json'
                         },
-                        body: JSON.stringify(payload)
+                        body: formData
                     });
 
                     if (!response.ok) {
-                        throw new Error('Erro na resposta do servidor de formulários.');
+                        let serverMessage = '';
+                        try {
+                            const errData = await response.json();
+                            if (errData && Array.isArray(errData.errors) && errData.errors.length > 0) {
+                                serverMessage = errData.errors.map(err => err.message).join(' ');
+                            }
+                        } catch (parseErr) {}
+                        throw new Error(serverMessage || formDict.errNetwork);
                     }
                 }
 
-                // Apresentar confirmação apenas com os dados do próprio utilizador
+                // Apresentar resumo na página e abrir janela de sucesso
                 const summaryEl = document.getElementById('submission-summary');
                 summaryEl.innerHTML = `
                     <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryProfile)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(profileLabel)}</span></div>
-                    <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryName)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(payload.fullName)}</span></div>
-                    <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryEmail)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(payload.email)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryName)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(fullName)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryEmail)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(email)}</span></div>
                 `;
 
                 document.getElementById('lead-form').classList.add('hidden');
                 document.getElementById('success-state').classList.remove('hidden');
+                showFeedbackModal('success');
             } catch (err) {
-                errorText.textContent = formDict.errNetwork;
+                const detailMsg = err && err.message ? err.message : formDict.errNetwork;
+                errorText.textContent = detailMsg;
                 errorBox.classList.remove('hidden');
+                showFeedbackModal('error', detailMsg);
             } finally {
                 submitBtn.disabled = false;
                 submitBtnText.textContent = i18n[currentLang].form.submitBtn;
@@ -1333,27 +907,4 @@
             document.getElementById('success-state').classList.add('hidden');
             document.getElementById('lead-form').classList.remove('hidden');
         }
-
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        // Inicializar idioma guardado (PT por defeito)
-        (function initLanguage() {
-            let savedLang = 'pt';
-            try {
-                const stored = localStorage.getItem('faltaum_lang');
-                if (stored === 'en' || stored === 'pt') {
-                    savedLang = stored;
-                }
-            } catch (e) {}
-            setLanguage(savedLang);
-        })();
-    </script>
-</body>
-</html>
+// ... existing code ... -->
