@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FaltaUm — Menos chamadas. Mais futebol.</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -20,114 +21,66 @@
                         display: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        forest: {
-                            800: '#065F46',
-                            900: '#064E3B',
-                            950: '#022C22',
-                        },
                         emerald: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
                             500: '#10B981',
                             600: '#059669',
+                            700: '#047857',
+                            800: '#065F46',
+                            900: '#064E3B',
+                            950: '#022C22'
                         }
                     }
                 }
             }
         }
     </script>
-    <style>
-        /* Suavização de transições entre abas e painéis */
-        .fade-panel {
-            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        @keyframes pulseRing {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            70% { transform: scale(1.15); opacity: 0; }
-            100% { transform: scale(1.15); opacity: 0; }
-        }
-        .play-ring {
-            animation: pulseRing 2s infinite;
-        }
-    </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-emerald-500 selection:text-white overflow-x-hidden flex flex-col min-h-screen">
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-emerald-500 selection:text-white flex flex-col min-h-screen">
 
-    <!-- ================= NAVBAR COM ABAS (INÍCIO / SABER MAIS) ================= -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Logo -->
-            <button type="button" onclick="switchMainTab('home', true)" class="flex items-center gap-2.5 group focus:outline-none text-left">
-                <div class="w-9 h-9 rounded-xl bg-forest-900 flex items-center justify-center text-white shadow-sm group-hover:bg-forest-800 transition-colors shrink-0">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="4" width="20" height="16" rx="2.5" />
-                        <line x1="12" y1="4" x2="12" y2="20" />
-                        <circle cx="12" cy="12" r="3" />
+    <!-- ================= BARRA DE NAVEGAÇÃO FIXA ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+            
+            <!-- Logótipo FaltaUm -->
+            <button type="button" onclick="window.switchMainTab('home', true)" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shadow-emerald-500/25 group-hover:bg-emerald-600 transition-colors">
+                    <!-- Ícone geométrico minimalista de campo de futebol -->
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                        <circle cx="12" cy="12" r="2.5"></circle>
                     </svg>
                 </div>
-                <div class="flex flex-col">
-                    <span class="font-display font-bold text-sm sm:text-lg tracking-tight text-slate-900 leading-none">
-                        FaltaUm
-                    </span>
-                    <span class="hidden sm:flex text-[11px] font-medium text-forest-800 mt-0.5 items-center gap-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span data-i18n="nav.tagline">Reservas & Suplentes • Plataforma Global</span>
-                    </span>
-                </div>
+                <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">
+                    Falta<span class="text-emerald-600">Um</span>
+                </span>
             </button>
 
-            <!-- Navegação Central por Tabs -->
-            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/80" aria-label="Navegação principal">
-                <button 
-                    id="nav-tab-home" 
-                    type="button" 
-                    onclick="switchMainTab('home', true)"
-                    data-i18n="nav.home"
-                    class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-forest-900 shadow-xs">
+            <!-- Navegação Central (Abas Início / Saber Mais) -->
+            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+                <button type="button" id="tab-btn-home" onclick="window.switchMainTab('home', true)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all">
                     Início
                 </button>
-                <button 
-                    id="nav-tab-more" 
-                    type="button" 
-                    onclick="switchMainTab('more', true)"
-                    data-i18n="nav.more"
-                    class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                <button type="button" id="tab-btn-more" onclick="window.switchMainTab('more', true)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
                     Saber Mais
                 </button>
             </nav>
 
-            <!-- Seletor de Idioma (PT | EN) + Botão Direto Pré-Inscrição -->
-            <div class="flex items-center gap-2">
-                <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80" role="group" aria-label="Idioma / Language">
-                    <button 
-                        id="lang-btn-pt" 
-                        type="button" 
-                        onclick="setLanguage('pt')"
-                        class="px-2 py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all bg-white text-forest-900 shadow-xs">
+            <!-- Controlos Direita: Seletor Idioma PT | EN e Botão CTA -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80" role="group" aria-label="Language switcher">
+                    <button type="button" id="lang-btn-pt" onclick="window.setLanguage('pt')" class="px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all">
                         PT
                     </button>
-                    <button 
-                        id="lang-btn-en" 
-                        type="button" 
-                        onclick="setLanguage('en')"
-                        class="px-2 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-slate-500 hover:text-slate-900">
+                    <button type="button" id="lang-btn-en" onclick="window.setLanguage('en')" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">
                         EN
                     </button>
                 </div>
 
-                <button 
-                    type="button" 
-                    onclick="goToPreRegistration()" 
-                    data-i18n="nav.cta"
-                    class="inline-flex items-center justify-center px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white hover:bg-forest-800 active:scale-[0.98] transition-all shadow-sm">
+                <button type="button" id="nav-cta-btn" onclick="window.scrollToForm()" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-emerald-500/20 transition-all">
                     Pré-Inscrever
                 </button>
             </div>
@@ -137,491 +90,309 @@
     <!-- ================= CONTEÚDO PRINCIPAL ================= -->
     <main class="flex-1">
 
-        <!-- =================================================================== -->
-        <!-- TAB 1: INÍCIO (MINIMALISTA + VÍDEO + PRÉ-INSCRIÇÃO)                 -->
-        <!-- =================================================================== -->
-        <div id="view-home" class="relative fade-panel">
-            <!-- Hero Minimalista e Direto -->
-            <section class="relative pt-12 pb-8 sm:pt-16 sm:pb-10 px-4 sm:px-6 overflow-hidden">
-                <!-- Glow decorativo sutil -->
-                <div class="absolute inset-x-0 -top-24 -z-10 flex justify-center pointer-events-none">
-                    <div class="w-[560px] h-[280px] rounded-full bg-gradient-to-tr from-emerald-100/80 via-teal-50/50 to-transparent blur-3xl"></div>
-                </div>
-
+        <!-- ==================== ABA 1: INÍCIO ==================== -->
+        <div id="view-home" class="block">
+            
+            <!-- Secção Hero -->
+            <section class="pt-10 pb-8 sm:pt-16 sm:pb-12 px-4 sm:px-6">
                 <div class="max-w-3xl mx-auto text-center">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200/80 shadow-xs mb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs sm:text-sm font-semibold mb-6">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span data-i18n="hero.badge" class="text-xs font-semibold text-forest-900">Acesso Prioritário • Qualquer Cidade ou País</span>
+                        <span id="hero-badge">Acesso Antecipado • Sem Compromisso</span>
                     </div>
 
-                    <h1 data-i18n-html="hero.title" class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-slate-900 leading-[1.08] mb-4">
-                        Menos chamadas.<br class="sm:hidden">
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-forest-900 to-emerald-600">Mais futebol.</span>
+                    <h1 id="hero-title" class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight text-slate-900 leading-[1.1] mb-5">
+                        Menos chamadas. <span class="text-emerald-600">Mais futebol.</span>
                     </h1>
 
-                    <p data-i18n="hero.subtitle" class="max-w-xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
-                        Compara pisos, preços e horários em segundos, confirma jogadores num clique e recruta suplentes de última hora — ou rentabiliza as horas livres do teu recinto em qualquer cidade.
+                    <p id="hero-subtitle" class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+                        Reserva campos de futebol sem telefonemas intermináveis e encontra suplentes de última hora na tua zona para o jogo nunca ficar em risco.
                     </p>
 
-                    <!-- Dois CTAs Limpos -->
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                        <button 
-                            type="button" 
-                            onclick="goToPreRegistration()" 
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-forest-900 text-white hover:bg-forest-800 shadow-lg shadow-forest-900/15 active:scale-[0.99] transition-all">
-                            <span data-i18n="hero.ctaPrimary">Garantir Acesso Prioritário</span>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                        <button type="button" id="hero-btn-primary" onclick="window.scrollToForm()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all">
+                            Garantir Acesso Prioritário
                         </button>
-                        <button 
-                            type="button" 
-                            onclick="switchMainTab('more', true)" 
-                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-white text-slate-800 border border-slate-300 hover:border-forest-800 hover:bg-slate-50 transition-all">
-                            <span data-i18n="hero.ctaSecondary">Saber Mais</span>
-                            <svg class="w-4 h-4 text-forest-800" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                            </svg>
+                        <button type="button" id="hero-btn-secondary" onclick="window.switchMainTab('more', true)" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-base border border-slate-200 shadow-sm transition-all">
+                            Saber Mais
                         </button>
                     </div>
                 </div>
             </section>
 
-            <!-- Secção Vídeo Demonstrativo (16:9 Responsivo) -->
-            <section id="video-section" class="py-4 sm:py-6 px-4 sm:px-6">
+            <!-- Secção Vídeo Demonstrativo (16:9 YouTube) -->
+            <section id="video-section" class="py-6 sm:py-8 px-4 sm:px-6">
                 <div class="max-w-3xl mx-auto">
-                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-900/5 p-3 sm:p-4">
-                        <!-- Cabeçalho Discreto do Player -->
-                        <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-emerald-100 text-forest-900 text-xs font-bold">▶</span>
-                                <span data-i18n="video.header" class="font-display font-bold text-sm sm:text-base text-slate-900">Vê como funciona em 30 segundos</span>
-                            </div>
-                            <button 
-                                type="button" 
-                                onclick="toggleVideoConfig()" 
-                                data-i18n="video.configBtn"
-                                class="text-xs font-semibold text-forest-800 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl border border-emerald-200/80 transition-colors">
-                                Carregar Vídeo (MP4 / Link)
-                            </button>
+                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-900/5 p-3 sm:p-5">
+                        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-200/80">
+                            <iframe
+                                id="youtube-player"
+                                class="w-full h-full border-0"
+                                src="https://www.youtube.com/embed/7y-EMfyuRCs?rel=0"
+                                title="FaltaUm — Demonstração"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
                         </div>
-
-                        <!-- Barra Opcional para Carregar Ficheiro Local MP4 ou Link YouTube/Vimeo -->
-                        <div id="video-config-bar" class="hidden mb-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 fade-panel">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <!-- Opção 1: Ficheiro MP4 local -->
-                                <div>
-                                    <label data-i18n="video.localLabel" class="block text-xs font-bold text-slate-700 mb-1">1. Selecionar ficheiro MP4 do dispositivo:</label>
-                                    <label class="flex items-center justify-center gap-2 w-full px-3 py-2 rounded-xl bg-white border border-dashed border-emerald-500 text-xs font-semibold text-forest-900 hover:bg-emerald-50 cursor-pointer transition-colors">
-                                        <span data-i18n="video.localBtn">Escolher ficheiro de vídeo (.mp4)</span>
-                                        <input type="file" id="local-video-input" accept="video/*" class="hidden" onchange="loadLocalVideo(event)">
-                                    </label>
-                                </div>
-                                <!-- Opção 2: Link YouTube / Vimeo / URL direta -->
-                                <div>
-                                    <label for="video-url-input" data-i18n="video.urlLabel" class="block text-xs font-bold text-slate-700 mb-1">2. Ou colar link YouTube / Vimeo / MP4:</label>
-                                    <div class="flex gap-1.5">
-                                        <input type="url" id="video-url-input" placeholder="https://youtube.com/watch?v=..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500">
-                                        <button type="button" onclick="loadExternalVideoUrl()" data-i18n="video.applyBtn" class="px-3 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold hover:bg-forest-800">Aplicar</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Contentor 16:9 Único do Vídeo -->
-                        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-forest-950 border border-slate-200">
-                            <!-- Vista 1: Capa Inicial com Botão Play -->
-                            <div id="video-preview-fallback" onclick="playSelectedVideo()" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center cursor-pointer bg-gradient-to-br from-forest-900 via-forest-950 to-slate-900 group">
-                                <span data-i18n="video.pill" class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-3">
-                                    FaltaUm • 29s
-                                </span>
-                                <div class="relative mb-4">
-                                    <div class="absolute inset-0 rounded-full bg-emerald-400 play-ring"></div>
-                                    <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-500 text-forest-950 flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
-                                        <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M8 5v14l11-7z"/>
-                                        </svg>
-                                    </div>
-                                </div>
-                                <h3 data-i18n="video.coverTitle" class="font-display font-bold text-base sm:text-xl text-white mb-1">
-                                    Demonstração Rápida • FaltaUm
-                                </h3>
-                                <p data-i18n="video.coverDesc" class="text-xs sm:text-sm text-emerald-200/85 max-w-md">
-                                    Clica para ver como acabar com as chamadas para marcar campos e garantir que o jogo acontece mesmo.
-                                </p>
-                            </div>
-
-                            <!-- Vista 2: Storyboard Animado Interativo -->
-                            <div id="video-storyboard-player" class="hidden absolute inset-0 flex flex-col justify-between p-6 sm:p-8 bg-forest-950 text-white">
-                                <div class="flex items-center justify-between">
-                                    <span id="story-step-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                        Passo 1 de 4
-                                    </span>
-                                    <button type="button" onclick="stopDemoStoryboard()" data-i18n="video.closeBtn" class="text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-white/10">
-                                        ✕ Fechar
-                                    </button>
-                                </div>
-
-                                <div id="story-content" class="my-auto text-center max-w-lg mx-auto fade-panel">
-                                    <div id="story-step-num" class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-display font-extrabold text-lg flex items-center justify-center mx-auto mb-3">1</div>
-                                    <h4 id="story-title" class="font-display font-extrabold text-xl sm:text-2xl mb-2">Acabaram-se as chamadas sem resposta</h4>
-                                    <p id="story-desc" class="text-xs sm:text-sm text-slate-300">Deixa de perder meia hora ao telefone à procura de um campo livre para jogar com os teus amigos.</p>
-                                </div>
-
-                                <!-- Barra de Progresso do Storyboard -->
-                                <div class="space-y-2">
-                                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                                        <div id="story-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 25%"></div>
-                                    </div>
-                                    <div class="flex justify-between text-[11px] text-slate-400">
-                                        <span data-i18n="video.footer">Demonstração • FaltaUm</span>
-                                        <button type="button" onclick="nextStorySlide()" data-i18n="video.nextBtn" class="text-emerald-400 font-semibold hover:underline">Seguinte →</button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Vista 3: Player HTML5 Nativo (para ficheiro MP4) -->
-                            <video id="html5-video-player" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
-
-                            <!-- Vista 4: Iframe Externo (YouTube / Vimeo) -->
-                            <iframe id="iframe-video-player" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <div class="mt-3.5 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+                            <span id="video-caption" class="font-medium text-slate-700">
+                                Vê em 30 segundos como a FaltaUm resolve reservas e suplentes de última hora.
+                            </span>
+                            <span id="video-tag" class="inline-flex items-center self-start sm:self-auto px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                Demonstração MVP
+                            </span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Secção Compacta de Pré-Inscrição (Direta na Página Principal) -->
-            <section id="pre-inscricao" class="py-8 sm:py-12 px-4 sm:px-6">
+            <!-- Secção Formulário de Pré-Inscrição -->
+            <section id="pre-inscricao" class="py-10 sm:py-16 px-4 sm:px-6">
                 <div class="max-w-xl mx-auto">
-                    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/5 overflow-hidden">
-                        
-                        <div class="bg-gradient-to-br from-forest-900 to-forest-950 px-6 py-6 sm:px-8 text-white text-center">
-                            <span data-i18n="form.badge" class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-2">
-                                Pré-Inscrição Gratuita
+                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 p-6 sm:p-8">
+                        <div class="text-center mb-7">
+                            <span id="form-badge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2.5">
+                                Lista de Espera Oficial
                             </span>
-                            <h2 data-i18n="form.title" class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
-                                Pré-Inscrição
+                            <h2 id="form-title" class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+                                Reserva o teu lugar na FaltaUm
                             </h2>
-                            <p data-i18n="form.subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">
-                                Garante acesso prioritário assim que abrirmos na tua zona.
+                            <p id="form-subtitle" class="text-sm sm:text-base text-slate-600 mt-2">
+                                Deixa os teus dados para seres dos primeiros a testar a plataforma e garantir vantagens no lançamento.
                             </p>
                         </div>
 
-                        <div class="p-6 sm:p-8">
-                            <!-- Caixa de Alerta de Validação -->
-                            <div id="form-error" class="hidden mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium">
-                                <span id="form-error-text">Por favor, preenche os campos obrigatórios.</span>
+                        <form id="prereg-form" onsubmit="window.handleFormSubmit(event)" class="space-y-5" novalidate>
+                            
+                            <!-- Campo 1: Seleção de Perfil (Sem emojis) -->
+                            <div>
+                                <label id="label-profile" class="block text-sm font-semibold text-slate-800 mb-2">
+                                    Qual é o teu perfil?
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <!-- Opção Jogador -->
+                                    <label id="role-card-player" onclick="window.selectFormRole('Jogador')" class="cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all select-none">
+                                        <input type="radio" name="Perfil" value="Jogador" checked class="sr-only">
+                                        <div>
+                                            <span id="role-title-player" class="block font-semibold text-slate-900 text-sm sm:text-base">Jogador</span>
+                                            <span id="role-desc-player" class="block text-xs text-slate-500 mt-0.5">Reservar campos e jogar</span>
+                                        </div>
+                                        <span id="role-dot-player" class="w-5 h-5 rounded-full border-2 border-emerald-500 flex items-center justify-center shrink-0">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                        </span>
+                                    </label>
+
+                                    <!-- Opção Gestor de Campo -->
+                                    <label id="role-card-manager" onclick="window.selectFormRole('Gestor de Campo')" class="cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all select-none">
+                                        <input type="radio" name="Perfil" value="Gestor de Campo" class="sr-only">
+                                        <div>
+                                            <span id="role-title-manager" class="block font-semibold text-slate-900 text-sm sm:text-base">Gestor de Campo</span>
+                                            <span id="role-desc-manager" class="block text-xs text-slate-500 mt-0.5">Gerir horários e recinto</span>
+                                        </div>
+                                        <span id="role-dot-manager" class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+                                        </span>
+                                    </label>
+                                </div>
                             </div>
 
-                            <form id="lead-form" class="space-y-4" novalidate>
-                                
-                                <!-- Perfil -->
-                                <div>
-                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                                        <span data-i18n="form.profileLabel">O teu perfil</span> <span class="text-red-500">*</span>
-                                    </label>
-                                    <div class="grid grid-cols-2 gap-2.5">
-                                        <label id="radio-card-player" class="cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-forest-900 bg-emerald-50/40 transition-all">
-                                            <input type="radio" name="profile" value="player" checked onchange="syncProfileFromForm('player')" class="w-4 h-4 text-forest-900 focus:ring-emerald-500">
-                                            <span data-i18n="form.profilePlayer" class="text-xs sm:text-sm font-bold text-slate-900">Jogador</span>
-                                        </label>
-
-                                        <label id="radio-card-manager" class="cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all">
-                                            <input type="radio" name="profile" value="manager" onchange="syncProfileFromForm('manager')" class="w-4 h-4 text-forest-900 focus:ring-emerald-500">
-                                            <span data-i18n="form.profileManager" class="text-xs sm:text-sm font-bold text-slate-900">Gestor de Campo</span>
-                                        </label>
-                                    </div>
-                                </div>
-
-                                <!-- Nome Completo -->
-                                <div>
-                                    <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1">
-                                        <span data-i18n="form.nameLabel">Nome completo</span> <span class="text-red-500">*</span>
-                                    </label>
-                                    <input 
-                                        type="text" 
-                                        id="fullName" 
-                                        name="fullName" 
-                                        required
-                                        placeholder="Ex: Duarte Silva"
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all text-sm">
-                                </div>
-
-                                <!-- Email -->
-                                <div>
-                                    <label for="email" class="block text-sm font-semibold text-slate-800 mb-1">
-                                        <span data-i18n="form.emailLabel">Email</span> <span class="text-red-500">*</span>
-                                    </label>
-                                    <input 
-                                        type="email" 
-                                        id="email" 
-                                        name="email" 
-                                        required
-                                        placeholder="Ex: duarte@email.com"
-                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all text-sm">
-                                </div>
-
-                                <!-- Botão Submeter -->
-                                <button 
-                                    type="submit" 
-                                    id="submit-btn"
-                                    class="w-full py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-display font-bold text-base shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
-                                    <span id="submit-btn-text" data-i18n="form.submitBtn">Garantir Acesso Prioritário</span>
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                </button>
-
-                                <p data-i18n="form.privacyNote" class="text-[11px] text-center text-slate-400 pt-1">
-                                    Os teus dados são confidenciais e usados apenas para o acesso prioritário ao lançamento da FaltaUm.
-                                </p>
-                            </form>
-
-                            <!-- Estado de Confirmação -->
-                            <div id="success-state" class="hidden fade-panel text-center py-3">
-                                <div class="w-14 h-14 rounded-full bg-emerald-100 text-forest-900 flex items-center justify-center mx-auto mb-3">
-                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                </div>
-                                <h3 data-i18n="form.successTitle" class="font-display font-bold text-xl text-slate-900 mb-1.5">
-                                    Pré-inscrição confirmada na FaltaUm!
-                                </h3>
-                                <p data-i18n="form.successDesc" class="text-xs sm:text-sm text-slate-600 mb-4">
-                                    Obrigado! Entraremos em contacto contigo assim que o acesso prioritário abrir na tua região.
-                                </p>
-
-                                <div id="submission-summary" class="bg-[#F8FAFC] rounded-2xl p-3.5 border border-slate-200 text-left text-xs space-y-1 mb-5"></div>
-
-                                <button 
-                                    type="button" 
-                                    onclick="resetForm()" 
-                                    data-i18n="form.resetBtn"
-                                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-semibold text-forest-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors">
-                                    + Registar outro contacto
-                                </button>
+                            <!-- Campo 2: Nome Completo -->
+                            <div>
+                                <label for="input-name" id="label-name" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                    Nome completo
+                                </label>
+                                <input
+                                    type="text"
+                                    id="input-name"
+                                    name="Nome"
+                                    required
+                                    placeholder="Ex: João Silva"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                >
                             </div>
-                        </div>
+
+                            <!-- Campo 3: Email -->
+                            <div>
+                                <label for="input-email" id="label-email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                    Email
+                                </label>
+                                <input
+                                    type="email"
+                                    id="input-email"
+                                    name="Email"
+                                    required
+                                    placeholder="Ex: joao.silva@email.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                                >
+                            </div>
+
+                            <!-- Botão Submeter -->
+                            <button
+                                type="submit"
+                                id="submit-btn"
+                                class="w-full py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed"
+                            >
+                                <svg id="submit-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                                <span id="submit-btn-text">Confirmar Pré-Inscrição</span>
+                            </button>
+
+                            <p id="form-privacy-note" class="text-xs text-center text-slate-400">
+                                Sem spam. Os teus dados são utilizados apenas para contacto de lançamento da FaltaUm.
+                            </p>
+                        </form>
                     </div>
                 </div>
             </section>
         </div>
 
-        <!-- =================================================================== -->
-        <!-- TAB 2: SABER MAIS (INFORMAÇÃO DETALHADA + VÍDEO + CTA VOLTAR)       -->
-        <!-- =================================================================== -->
-        <div id="view-more" class="hidden fade-panel">
-            <section class="py-10 sm:py-14 px-4 sm:px-6">
-                <div class="max-w-5xl mx-auto">
+        <!-- ==================== ABA 2: SABER MAIS ==================== -->
+        <div id="view-more" class="hidden">
+            <section class="py-10 sm:py-16 px-4 sm:px-6">
+                <div class="max-w-4xl mx-auto">
                     
                     <!-- Cabeçalho da Aba Saber Mais -->
-                    <div class="text-center max-w-2xl mx-auto mb-8">
-                        <button type="button" onclick="switchMainTab('home', true)" class="inline-flex items-center gap-1.5 text-xs font-bold text-forest-800 hover:text-emerald-600 mb-3">
-                            <span data-i18n="more.backBtn">← Voltar ao Início</span>
-                        </button>
-                        <h1 data-i18n="more.title" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-3">
-                            Como funciona a FaltaUm
-                        </h1>
-                        <p data-i18n="more.subtitle" class="text-sm sm:text-base text-slate-600">
-                            Uma rede social utilitária pensada para garantir que o jogo acontece mesmo — ligando jogadores, organizadores e recintos desportivos em qualquer parte do mundo.
+                    <div class="text-center max-w-2xl mx-auto mb-10">
+                        <span id="more-badge" class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3">
+                            Como Funciona
+                        </span>
+                        <h2 id="more-title" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">
+                            Pensada para quem organiza e para quem gere o campo
+                        </h2>
+                        <p id="more-subtitle" class="text-base text-slate-600">
+                            A FaltaUm une a reserva instantânea de recintos a uma rede social utilitária para nunca mais cancelares um jogo por falta de jogadores.
                         </p>
                     </div>
 
-                    <!-- Seletor de Perfil Detalhado -->
-                    <div class="max-w-xl mx-auto bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-2 gap-1.5 mb-8" role="tablist">
-                        <button 
-                            id="tab-player" 
-                            type="button"
-                            role="tab"
-                            aria-selected="true"
-                            onclick="selectAudience('player', false)"
-                            class="flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest-900 text-white shadow-sm">
-                            <span data-i18n="more.tabPlayer">Jogadores & Organizadores</span>
-                        </button>
-                        <button 
-                            id="tab-manager" 
-                            type="button"
-                            role="tab"
-                            aria-selected="false"
-                            onclick="selectAudience('manager', false)"
-                            class="flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-50">
-                            <span data-i18n="more.tabManager">Gestores de Campos</span>
-                        </button>
-                    </div>
-
-                    <!-- PAINEL DETALHADO A: JOGADORES & ORGANIZADORES -->
-                    <div id="panel-player" class="fade-panel bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 mb-10">
-                        <div class="max-w-3xl mx-auto text-center mb-8">
-                            <span data-i18n="more.playerBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-forest-900 border border-emerald-200 mb-3">
-                                Experiência para Jogadores & Organizadores
-                            </span>
-                            <h2 data-i18n="more.playerHeading" class="font-display font-bold text-2xl sm:text-3xl text-slate-900 leading-tight">
-                                Do pedido ao apito inicial sem caos nos grupos de mensagens.
-                            </h2>
-                        </div>
-
-                        <!-- 4 Pilares Detalhados -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">1</div>
-                                <h3 data-i18n="more.p1Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Disponibilidade em Tempo Real</h3>
-                                <p data-i18n="more.p1Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Consulta instantaneamente os horários livres perto de ti, sem precisares de ligar para vários recintos nem esperar horas por resposta.
-                                </p>
-                            </div>
-
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">2</div>
-                                <h3 data-i18n="more.p2Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Comparação Transparente de Piso e Preço</h3>
-                                <p data-i18n="more.p2Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Compara facilmente relvado sintético, indoor ou outdoor, balneários, estacionamento e valor por hora antes de decidires.
-                                </p>
-                            </div>
-
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">3</div>
-                                <h3 data-i18n="more.p3Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Confirmação WhatsApp & Pagamento Digital</h3>
-                                <p data-i18n="more.p3Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Submete o pedido num clique e recebe a confirmação diretamente no WhatsApp com ligação direta para sinalização por MB WAY ou pagamento digital.
-                                </p>
-                            </div>
-
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">4</div>
-                                <h3 data-i18n="more.p4Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Alerta de Suplentes de Última Hora</h3>
-                                <p data-i18n="more.p4Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Desistiu alguém a duas horas do jogo? Ativa um alerta para jogadores disponíveis na tua zona completarem a equipa e salvarem a partida.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Fluxo Passo-a-Passo -->
-                        <div class="bg-forest-950 text-white rounded-2xl p-6 sm:p-8">
-                            <div data-i18n="more.pFlowHeader" class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4">
-                                Resumo do processo em 3 passos
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                                <div class="flex items-start gap-3">
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500 text-forest-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                                    <div>
-                                        <p data-i18n="more.pStep1Title" class="font-semibold text-sm sm:text-base">Filtra e compara</p>
-                                        <p data-i18n="more.pStep1Desc" class="text-xs text-slate-300 mt-1">Escolhe modalidade (Futebol 5 ou 7), data, hora e tipo de piso.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500 text-forest-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                                    <div>
-                                        <p data-i18n="more.pStep2Title" class="font-semibold text-sm sm:text-base">Reserva num clique</p>
-                                        <p data-i18n="more.pStep2Desc" class="text-xs text-slate-300 mt-1">Recebe confirmação imediata e dados para sinalizar sem fricção.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500 text-forest-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                                    <div>
-                                        <p data-i18n="more.pStep3Title" class="font-semibold text-sm sm:text-base">Joga sem imprevistos</p>
-                                        <p data-i18n="more.pStep3Desc" class="text-xs text-slate-300 mt-1">Recruta suplentes facilmente se faltar alguém e entra em campo.</p>
-                                    </div>
-                                </div>
-                            </div>
+                    <!-- Alternador de Audiência (Sem emojis) -->
+                    <div class="flex justify-center mb-10">
+                        <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/70 border border-slate-200">
+                            <button type="button" id="aud-btn-players" onclick="window.switchAudience('players')" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all">
+                                Jogadores & Organizadores
+                            </button>
+                            <button type="button" id="aud-btn-managers" onclick="window.switchAudience('managers')" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                                Gestores de Campos
+                            </button>
                         </div>
                     </div>
 
-                    <!-- PAINEL DETALHADO B: GESTORES DE CAMPOS -->
-                    <div id="panel-manager" class="hidden fade-panel bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-10 mb-10">
-                        <div class="max-w-3xl mx-auto text-center mb-8">
-                            <span data-i18n="more.managerBadge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-forest-900 border border-emerald-200 mb-3">
-                                Solução para Gestores & Proprietários de Recintos
-                            </span>
-                            <h2 data-i18n="more.managerHeading" class="font-display font-bold text-2xl sm:text-3xl text-slate-900 leading-tight">
-                                Digitaliza o calendário e transforma horas vazias em receita.
-                            </h2>
-                        </div>
-
-                        <!-- 4 Pilares Detalhados -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">1</div>
-                                <h3 data-i18n="more.m1Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Ocupação de Horários Mortos</h3>
-                                <p data-i18n="more.m1Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Expõe os horários com menor procura a uma comunidade ativa de equipas locais e aumenta a taxa de ocupação semanal.
-                                </p>
+                    <!-- Cartões: Jogadores & Organizadores -->
+                    <div id="aud-content-players" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path stroke-linecap="round" d="m21 21-4.35-4.35"></path>
+                                </svg>
                             </div>
-
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">2</div>
-                                <h3 data-i18n="more.m2Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Painel de Gestão Centralizado</h3>
-                                <p data-i18n="more.m2Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Gere reservas recorrentes e pontuais num calendário web intuitivo, eliminando folhas de papel e chamadas repetitivas.
-                                </p>
-                            </div>
-
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">3</div>
-                                <h3 data-i18n="more.m3Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Redução de Faltas e Cancelamentos</h3>
-                                <p data-i18n="more.m3Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Sinalização simplificada via MB WAY / pagamento digital e mecanismo de compromisso que protege o recinto contra desmarcações em cima da hora.
-                                </p>
-                            </div>
-
-                            <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/80">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-forest-900 flex items-center justify-center font-bold mb-3">4</div>
-                                <h3 data-i18n="more.m4Title" class="font-display font-bold text-lg text-slate-900 mb-1.5">Adesão Simples e Escalável</h3>
-                                <p data-i18n="more.m4Desc" class="text-sm text-slate-600 leading-relaxed">
-                                    Sem instalações complexas. Configura os teus campos em minutos e começa a receber pedidos organizados de equipas prontas a jogar.
-                                </p>
-                            </div>
-                        </div>
-
-                        <!-- Fluxo Passo-a-Passo -->
-                        <div class="bg-forest-950 text-white rounded-2xl p-6 sm:p-8">
-                            <div data-i18n="more.mFlowHeader" class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4">
-                                Como integrar o teu recinto
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                                <div class="flex items-start gap-3">
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500 text-forest-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                                    <div>
-                                        <p data-i18n="more.mStep1Title" class="font-semibold text-sm sm:text-base">Publica os teus campos</p>
-                                        <p data-i18n="more.mStep1Desc" class="text-xs text-slate-300 mt-1">Define preços, pisos, horários disponíveis e regras de reserva.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500 text-forest-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                                    <div>
-                                        <p data-i18n="more.mStep2Title" class="font-semibold text-sm sm:text-base">Recebe pedidos validados</p>
-                                        <p data-i18n="more.mStep2Desc" class="text-xs text-slate-300 mt-1">Menos interrupções telefónicas e histórico organizado de clientes.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3">
-                                    <span class="w-7 h-7 rounded-full bg-emerald-500 text-forest-950 font-display font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                                    <div>
-                                        <p data-i18n="more.mStep3Title" class="font-semibold text-sm sm:text-base">Maximiza a faturação</p>
-                                        <p data-i18n="more.mStep3Desc" class="text-xs text-slate-300 mt-1">Preenche vagas livres com a ajuda da comunidade local de jogadores.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Cartão de Vídeo + CTA Final na Aba Saber Mais -->
-                    <div class="bg-gradient-to-br from-forest-900 to-forest-950 rounded-3xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-emerald-500/20">
-                        <div class="text-center md:text-left max-w-xl">
-                            <h3 data-i18n="more.ctaBoxTitle" class="font-display font-extrabold text-2xl sm:text-3xl mb-2">
-                                Pronto para experimentar?
+                            <h3 id="p-card1-title" class="font-display font-bold text-lg text-slate-900 mb-2">
+                                Reserva sem chamadas
                             </h3>
-                            <p data-i18n="more.ctaBoxDesc" class="text-sm sm:text-base text-slate-300">
-                                Vê o vídeo demonstrativo ou faz já a tua pré-inscrição gratuita para teres acesso prioritário no lançamento.
+                            <p id="p-card1-desc" class="text-sm text-slate-600 leading-relaxed">
+                                Consulta horários livres em tempo real, compara pisos, preços e balneários num só ecrã e confirma o campo em segundos.
                             </p>
                         </div>
-                        <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
-                            <button 
-                                type="button" 
-                                onclick="watchVideoFromMore()" 
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all">
-                                <span data-i18n="more.watchVideoBtn">▶ Ver Vídeo</span>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 id="p-card2-title" class="font-display font-bold text-lg text-slate-900 mb-2">
+                                Suplentes à última hora
+                            </h3>
+                            <p id="p-card2-desc" class="text-sm text-slate-600 leading-relaxed">
+                                Falta um ou dois jogadores a poucas horas do apito inicial? Lança um alerta aberto para jogadores verificados na zona entrarem na convocatória.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 id="p-card3-title" class="font-display font-bold text-lg text-slate-900 mb-2">
+                                Reputação e compromisso
+                            </h3>
+                            <p id="p-card3-desc" class="text-sm text-slate-600 leading-relaxed">
+                                Cada jogador constrói o seu histórico de assiduidade e pontualidade, garantindo partidas equilibradas e com gente de confiança.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Cartões: Gestores de Campos -->
+                    <div id="aud-content-managers" class="hidden grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1 -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <h3 id="m-card1-title" class="font-display font-bold text-lg text-slate-900 mb-2">
+                                Agenda digital centralizada
+                            </h3>
+                            <p id="m-card1-desc" class="text-sm text-slate-600 leading-relaxed">
+                                Adeus cadernos de papel e mensagens dispersas no WhatsApp. Controla todas as reservas fixas e avulsas num painel simples e intuitivo.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                            </div>
+                            <h3 id="m-card2-title" class="font-display font-bold text-lg text-slate-900 mb-2">
+                                Preenche horas mortas
+                            </h3>
+                            <p id="m-card2-desc" class="text-sm text-slate-600 leading-relaxed">
+                                Os horários livres do teu recinto ganham visibilidade imediata junto de centenas de equipas e jogadores ativos prontos a marcar.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 id="m-card3-title" class="font-display font-bold text-lg text-slate-900 mb-2">
+                                Zero cancelamentos de última hora
+                            </h3>
+                            <p id="m-card3-desc" class="text-sm text-slate-600 leading-relaxed">
+                                Como os organizadores conseguem recrutar suplentes na própria plataforma, o jogo realiza-se e o recinto não perde faturação.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Botões de Ação no Fundo da Aba Saber Mais -->
+                    <div class="mt-12 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 text-center shadow-sm">
+                        <h3 id="more-cta-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-2">
+                            Pronto para entrar em campo?
+                        </h3>
+                        <p id="more-cta-subtitle" class="text-sm sm:text-base text-slate-600 mb-6">
+                            Vê o vídeo de demonstração ou garante já o teu acesso prioritário na lista de lançamento.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button type="button" id="more-btn-form" onclick="window.scrollToForm()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+                                Fazer Pré-Inscrição
                             </button>
-                            <button 
-                                type="button" 
-                                onclick="goToPreRegistration()" 
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-forest-950 shadow-lg transition-all">
-                                <span data-i18n="more.preRegBtn">Quero Pré-Inscrever-me →</span>
+                            <button type="button" id="more-btn-video" onclick="window.scrollToVideo()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-sm sm:text-base transition-all">
+                                Ver Vídeo de Demonstração
                             </button>
                         </div>
                     </div>
@@ -632,804 +403,496 @@
 
     </main>
 
-    <!-- ================= FOOTER MINIMALISTA E PRIVADO ================= -->
-    <footer class="border-t border-slate-200 bg-white py-8 px-4 sm:px-6 mt-auto">
-        <div class="max-w-5xl mx-auto flex flex-col items-center text-center gap-2">
-            <div class="flex items-center gap-2 font-display font-bold text-slate-900 text-sm sm:text-base">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span>FaltaUm</span>
+    <!-- ================= RODAPÉ LIMPO ================= -->
+    <footer class="bg-white border-t border-slate-200/80 py-8 px-4 sm:px-6 mt-auto">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-slate-900">Falta<span class="text-emerald-600">Um</span></span>
+                <span>•</span>
+                <span id="footer-tagline">Menos chamadas. Mais futebol.</span>
             </div>
-            <p data-i18n="footer.slogan" class="text-xs sm:text-sm font-medium text-forest-800">
-                Menos chamadas. Mais futebol.
-            </p>
-            <p data-i18n="footer.rights" class="text-xs text-slate-500 mt-1">
-                © 2026 FaltaUm — Todos os direitos reservados
-            </p>
-            <p data-i18n="footer.privacy" class="text-[11px] text-slate-400">
-                Os teus dados são confidenciais e usados apenas para o acesso prioritário ao lançamento.
+            <p id="footer-copy" class="text-xs text-slate-400">
+                © 2026 FaltaUm. Todos os direitos reservados.
             </p>
         </div>
     </footer>
 
-    <!-- ================= MODAL DE CONFIRMAÇÃO / ERRO DE SUBMISSÃO ================= -->
-    <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleModalBackdropClick(event)">
-        <div id="feedback-modal-card" class="fade-panel bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center relative">
-            <!-- Ícone de Sucesso -->
-            <div id="modal-icon-success" class="w-16 h-16 rounded-full bg-emerald-100 text-forest-900 flex items-center justify-center mx-auto mb-4">
+    <!-- ================= MODAL DE CONFIRMAÇÃO / ERRO ================= -->
+    <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center transform transition-all" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            
+            <!-- Ícone de Sucesso (Verde) -->
+            <div id="modal-icon-success" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
                 </svg>
             </div>
 
-            <!-- Ícone de Erro -->
-            <div id="modal-icon-error" class="hidden w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+            <!-- Ícone de Erro (Vermelho) -->
+            <div id="modal-icon-error" class="hidden w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-5">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1.5 1.5 0 004.09 19h15.82a1.5 1.5 0 001.3-2.14l-7.5-13a1.5 1.5 0 00-2.6 0z"></path>
                 </svg>
             </div>
 
-            <h3 id="modal-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mb-2">
-                Pré-inscrição submetida com sucesso!
+            <h3 id="modal-title" class="font-display font-bold text-2xl text-slate-900 mb-2">
+                Pré-Inscrição Confirmada!
             </h3>
-
-            <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6">
-                Os teus dados foram registados na lista de acesso prioritário da FaltaUm. Entraremos em contacto contigo em breve!
+            <p id="modal-message" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                Obrigado pelo teu interesse na FaltaUm! Entraremos em contacto assim que abrirmos os primeiros acessos.
             </p>
 
-            <button 
-                type="button" 
-                id="modal-action-btn"
-                onclick="closeFeedbackModal()"
-                class="w-full py-3.5 px-6 rounded-2xl bg-forest-900 hover:bg-forest-800 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition-all">
-                Entendido
+            <button type="button" id="modal-close-btn" onclick="window.closeFeedbackModal()" class="w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all">
+                Fechar
             </button>
         </div>
     </div>
 
-    <!-- ================= LÓGICA INTERATIVA (JS) ================= -->
+    <!-- ================= LÓGICA JAVASCRIPT ================= -->
     <script>
-        /**
-         * CONFIGURAÇÃO PRIVADA DE RECOLHA DE DADOS E VÍDEO (APENAS PARA OS CRIADORES)
-         */
-        const FORM_ENDPOINT_URL = "https://formspree.io/f/mgaywpjw";
-        const VIDEO_URL = "";
+        (function () {
+            "use strict";
 
-        let activeVideoUrl = VIDEO_URL;
-        let currentLang = 'pt';
-        let currentAudience = 'player';
-        let storyIndex = 0;
-        let storyTimer = null;
-        let lastModalState = null;
+            var FORMSPREE_ENDPOINT = "https://formspree.io/f/mgaywpjw";
+            var currentLang = "pt";
+            var selectedRole = "Jogador";
+            var lastModalType = null; // "success" | "error" | "validation"
 
-        // ================= DICIONÁRIO BILINGUE (PT / EN) =================
-        const i18n = {
-            pt: {
-                pageTitle: 'FaltaUm — Menos chamadas. Mais futebol.',
-                nav: {
-                    tagline: 'Reservas & Suplentes • Plataforma Global',
-                    home: 'Início',
-                    more: 'Saber Mais',
-                    cta: 'Pré-Inscrever'
+            var translations = {
+                pt: {
+                    pageTitle: "FaltaUm — Menos chamadas. Mais futebol.",
+                    tabHome: "Início",
+                    tabMore: "Saber Mais",
+                    navCta: "Pré-Inscrever",
+                    heroBadge: "Acesso Antecipado • Sem Compromisso",
+                    heroTitleHtml: 'Menos chamadas. <span class="text-emerald-600">Mais futebol.</span>',
+                    heroSubtitle: "Reserva campos de futebol sem telefonemas intermináveis e encontra suplentes de última hora na tua zona para o jogo nunca ficar em risco.",
+                    heroBtnPrimary: "Garantir Acesso Prioritário",
+                    heroBtnSecondary: "Saber Mais",
+                    videoCaption: "Vê em 30 segundos como a FaltaUm resolve reservas e suplentes de última hora.",
+                    videoTag: "Demonstração MVP",
+                    formBadge: "Lista de Espera Oficial",
+                    formTitle: "Reserva o teu lugar na FaltaUm",
+                    formSubtitle: "Deixa os teus dados para seres dos primeiros a testar a plataforma e garantir vantagens no lançamento.",
+                    labelProfile: "Qual é o teu perfil?",
+                    roleTitlePlayer: "Jogador",
+                    roleDescPlayer: "Reservar campos e jogar",
+                    roleTitleManager: "Gestor de Campo",
+                    roleDescManager: "Gerir horários e recinto",
+                    labelName: "Nome completo",
+                    placeholderName: "Ex: João Silva",
+                    labelEmail: "Email",
+                    placeholderEmail: "Ex: joao.silva@email.com",
+                    submitBtn: "Confirmar Pré-Inscrição",
+                    submittingBtn: "A enviar...",
+                    privacyNote: "Sem spam. Os teus dados são utilizados apenas para contacto de lançamento da FaltaUm.",
+                    moreBadge: "Como Funciona",
+                    moreTitle: "Pensada para quem organiza e para quem gere o campo",
+                    moreSubtitle: "A FaltaUm une a reserva instantânea de recintos a uma rede social utilitária para nunca mais cancelares um jogo por falta de jogadores.",
+                    audPlayers: "Jogadores & Organizadores",
+                    audManagers: "Gestores de Campos",
+                    pCard1Title: "Reserva sem chamadas",
+                    pCard1Desc: "Consulta horários livres em tempo real, compara pisos, preços e balneários num só ecrã e confirma o campo em segundos.",
+                    pCard2Title: "Suplentes à última hora",
+                    pCard2Desc: "Falta um ou dois jogadores a poucas horas do apito inicial? Lança um alerta aberto para jogadores verificados na zona entrarem na convocatória.",
+                    pCard3Title: "Reputação e compromisso",
+                    pCard3Desc: "Cada jogador constrói o seu histórico de assiduidade e pontualidade, garantindo partidas equilibradas e com gente de confiança.",
+                    mCard1Title: "Agenda digital centralizada",
+                    mCard1Desc: "Adeus cadernos de papel e mensagens dispersas no WhatsApp. Controla todas as reservas fixas e avulsas num painel simples e intuitivo.",
+                    mCard2Title: "Preenche horas mortas",
+                    mCard2Desc: "Os horários livres do teu recinto ganham visibilidade imediata junto de centenas de equipas e jogadores ativos prontos a marcar.",
+                    mCard3Title: "Zero cancelamentos de última hora",
+                    mCard3Desc: "Como os organizadores conseguem recrutar suplentes na própria plataforma, o jogo realiza-se e o recinto não perde faturação.",
+                    moreCtaTitle: "Pronto para entrar em campo?",
+                    moreCtaSubtitle: "Vê o vídeo de demonstração ou garante já o teu acesso prioritário na lista de lançamento.",
+                    moreBtnForm: "Fazer Pré-Inscrição",
+                    moreBtnVideo: "Ver Vídeo de Demonstração",
+                    footerTagline: "Menos chamadas. Mais futebol.",
+                    footerCopy: "© 2026 FaltaUm. Todos os direitos reservados.",
+                    modalSuccessTitle: "Pré-Inscrição Confirmada!",
+                    modalSuccessMsg: "Obrigado pelo teu interesse na FaltaUm! Recebemos o teu registo e entraremos em contacto assim que abrirmos os primeiros acessos.",
+                    modalErrorTitle: "Erro ao Submeter",
+                    modalErrorMsg: "Não foi possível enviar a tua pré-inscrição neste momento. Verifica a tua ligação à internet e tenta novamente.",
+                    modalValidationTitle: "Dados Incompletos",
+                    modalValidationMsg: "Por favor, preenche o teu nome completo e um endereço de email válido antes de confirmar.",
+                    modalClose: "Fechar"
                 },
-                hero: {
-                    badge: 'Acesso Prioritário • Qualquer Cidade ou País',
-                    title: 'Menos chamadas.<br class="sm:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-forest-900 to-emerald-600">Mais futebol.</span>',
-                    subtitle: 'Compara pisos, preços e horários em segundos, confirma jogadores num clique e recruta suplentes de última hora — ou rentabiliza as horas livres do teu recinto em qualquer cidade.',
-                    ctaPrimary: 'Garantir Acesso Prioritário',
-                    ctaSecondary: 'Saber Mais'
-                },
-                video: {
-                    header: 'Vê como funciona em 30 segundos',
-                    configBtn: 'Carregar Vídeo (MP4 / Link)',
-                    localLabel: '1. Selecionar ficheiro MP4 do dispositivo:',
-                    localBtn: 'Escolher ficheiro de vídeo (.mp4)',
-                    urlLabel: '2. Ou colar link YouTube / Vimeo / MP4:',
-                    applyBtn: 'Aplicar',
-                    pill: 'FaltaUm • 29s',
-                    coverTitle: 'Demonstração Rápida • FaltaUm',
-                    coverDesc: 'Clica para ver como acabar com as chamadas para marcar campos e garantir que o jogo acontece mesmo.',
-                    closeBtn: '✕ Fechar',
-                    footer: 'Demonstração • FaltaUm',
-                    nextBtn: 'Seguinte →',
-                    stepBadge: (curr, total) => `Passo ${curr} de ${total}`,
-                    slides: [
-                        {
-                            title: 'Acabaram-se as chamadas sem resposta',
-                            desc: 'Deixa de perder meia hora ao telefone à procura de um campo livre para jogar com os teus amigos.'
-                        },
-                        {
-                            title: 'Compara preços, pisos e horários livres',
-                            desc: 'Vê numa única pesquisa os recintos disponíveis na tua zona e escolhe o melhor horário para a tua equipa.'
-                        },
-                        {
-                            title: 'Recruta suplentes em cima da hora',
-                            desc: 'Falta um jogador a duas horas do apito inicial? Lança um alerta rápido e completa a convocatória.'
-                        },
-                        {
-                            title: 'Menos chamadas. Mais futebol.',
-                            desc: 'Faz já a tua pré-inscrição gratuita para teres acesso prioritário no lançamento da FaltaUm.'
-                        }
-                    ]
-                },
-                form: {
-                    badge: 'Pré-Inscrição Gratuita',
-                    title: 'Pré-Inscrição',
-                    subtitle: 'Garante acesso prioritário assim que abrirmos na tua zona.',
-                    profileLabel: 'O teu perfil',
-                    profilePlayer: 'Jogador',
-                    profileManager: 'Gestor de Campo',
-                    nameLabel: 'Nome completo',
-                    namePlaceholder: 'Ex: Duarte Silva',
-                    emailLabel: 'Email',
-                    emailPlaceholder: 'Ex: duarte@email.com',
-                    submitBtn: 'Garantir Acesso Prioritário',
-                    submittingBtn: 'A registar...',
-                    privacyNote: 'Os teus dados são confidenciais e usados apenas para o acesso prioritário ao lançamento da FaltaUm.',
-                    errName: 'Por favor, indica o teu nome completo.',
-                    errEmail: 'Por favor, insere um endereço de email válido.',
-                    errNetwork: 'Não foi possível enviar o pedido neste momento. Verifica a tua ligação à internet e tenta novamente.',
-                    successTitle: 'Pré-inscrição confirmada na FaltaUm!',
-                    successDesc: 'Obrigado! Entraremos em contacto contigo assim que o acesso prioritário abrir.',
-                    resetBtn: '+ Registar outro contacto',
-                    summaryProfile: 'Perfil:',
-                    summaryName: 'Nome:',
-                    summaryEmail: 'Email:',
-                    modalSuccessTitle: 'Pré-inscrição submetida com sucesso!',
-                    modalSuccessDesc: 'Os teus dados foram registados na lista de acesso prioritário da FaltaUm. Entraremos em contacto contigo em breve!',
-                    modalSuccessBtn: 'Entendido',
-                    modalErrorTitle: 'Não foi possível concluir a submissão',
-                    modalErrorBtn: 'Tentar novamente'
-                },
-                more: {
-                    backBtn: '← Voltar ao Início',
-                    title: 'Como funciona a FaltaUm',
-                    subtitle: 'Uma rede social utilitária pensada para garantir que o jogo acontece mesmo — ligando jogadores, organizadores e recintos desportivos em qualquer parte do mundo.',
-                    tabPlayer: 'Jogadores & Organizadores',
-                    tabManager: 'Gestores de Campos',
-                    playerBadge: 'Experiência para Jogadores & Organizadores',
-                    playerHeading: 'Do pedido ao apito inicial sem caos nos grupos de mensagens.',
-                    p1Title: 'Disponibilidade em Tempo Real',
-                    p1Desc: 'Consulta instantaneamente os horários livres perto de ti, sem precisares de ligar para vários recintos nem esperar horas por resposta.',
-                    p2Title: 'Comparação Transparente de Piso e Preço',
-                    p2Desc: 'Compara facilmente relvado sintético, indoor ou outdoor, balneários, estacionamento e valor por hora antes de decidires.',
-                    p3Title: 'Confirmação WhatsApp & Pagamento Digital',
-                    p3Desc: 'Submete o pedido num clique e recebe a confirmação diretamente no WhatsApp com ligação direta para sinalização por MB WAY ou pagamento digital.',
-                    p4Title: 'Alerta de Suplentes de Última Hora',
-                    p4Desc: 'Desistiu alguém a duas horas do jogo? Ativa um alerta para jogadores disponíveis na tua zona completarem a equipa e salvarem a partida.',
-                    pFlowHeader: 'Resumo do processo em 3 passos',
-                    pStep1Title: 'Filtra e compara',
-                    pStep1Desc: 'Escolhe modalidade (Futebol 5 ou 7), data, hora e tipo de piso.',
-                    pStep2Title: 'Reserva num clique',
-                    pStep2Desc: 'Recebe confirmação imediata e dados para sinalizar sem fricção.',
-                    pStep3Title: 'Joga sem imprevistos',
-                    pStep3Desc: 'Recruta suplentes facilmente se faltar alguém e entra em campo.',
-                    managerBadge: 'Solução para Gestores & Proprietários de Recintos',
-                    managerHeading: 'Digitaliza o calendário e transforma horas vazias em receita.',
-                    m1Title: 'Ocupação de Horários Mortos',
-                    m1Desc: 'Expõe os horários com menor procura a uma comunidade ativa de equipas locais e aumenta a taxa de ocupação semanal.',
-                    m2Title: 'Painel de Gestão Centralizado',
-                    m2Desc: 'Gere reservas recorrentes e pontuais num calendário web intuitivo, eliminando folhas de papel e chamadas repetitivas.',
-                    m3Title: 'Redução de Faltas e Cancelamentos',
-                    m3Desc: 'Sinalização simplificada via MB WAY / pagamento digital e mecanismo de compromisso que protege o recinto contra desmarcações em cima da hora.',
-                    m4Title: 'Adesão Simples e Escalável',
-                    m4Desc: 'Sem instalações complexas. Configura os teus campos em minutos e começa a receber pedidos organizados de equipas prontas a jogar.',
-                    mFlowHeader: 'Como integrar o teu recinto',
-                    mStep1Title: 'Publica os teus campos',
-                    mStep1Desc: 'Define preços, pisos, horários disponíveis e regras de reserva.',
-                    mStep2Title: 'Recebe pedidos validados',
-                    mStep2Desc: 'Menos interrupções telefónicas e histórico organizado de clientes.',
-                    mStep3Title: 'Maximiza a faturação',
-                    mStep3Desc: 'Preenche vagas livres com a ajuda da comunidade local de jogadores.',
-                    ctaBoxTitle: 'Pronto para experimentar?',
-                    ctaBoxDesc: 'Vê o vídeo demonstrativo ou faz já a tua pré-inscrição gratuita para teres acesso prioritário no lançamento.',
-                    watchVideoBtn: '▶ Ver Vídeo',
-                    preRegBtn: 'Quero Pré-Inscrever-me →'
-                },
-                footer: {
-                    slogan: 'Menos chamadas. Mais futebol.',
-                    rights: '© 2026 FaltaUm — Todos os direitos reservados',
-                    privacy: 'Os teus dados são confidenciais e usados apenas para o acesso prioritário ao lançamento.'
+                en: {
+                    pageTitle: "FaltaUm — Fewer calls. More football.",
+                    tabHome: "Home",
+                    tabMore: "Learn More",
+                    navCta: "Pre-Register",
+                    heroBadge: "Early Access • No Commitment",
+                    heroTitleHtml: 'Fewer calls. <span class="text-emerald-600">More football.</span>',
+                    heroSubtitle: "Book football pitches without endless phone calls and find last-minute substitutes in your area so your match never gets canceled.",
+                    heroBtnPrimary: "Get Priority Access",
+                    heroBtnSecondary: "Learn More",
+                    videoCaption: "See in 30 seconds how FaltaUm solves pitch bookings and last-minute substitutes.",
+                    videoTag: "MVP Demo",
+                    formBadge: "Official Waitlist",
+                    formTitle: "Claim your spot on FaltaUm",
+                    formSubtitle: "Leave your details to be among the first to test the platform and unlock launch perks.",
+                    labelProfile: "What is your profile?",
+                    roleTitlePlayer: "Player",
+                    roleDescPlayer: "Book pitches and play",
+                    roleTitleManager: "Pitch Manager",
+                    roleDescManager: "Manage slots and venue",
+                    labelName: "Full name",
+                    placeholderName: "e.g. John Smith",
+                    labelEmail: "Email",
+                    placeholderEmail: "e.g. john.smith@email.com",
+                    submitBtn: "Confirm Pre-Registration",
+                    submittingBtn: "Submitting...",
+                    privacyNote: "No spam. Your details are only used to notify you about the FaltaUm launch.",
+                    moreBadge: "How It Works",
+                    moreTitle: "Built for match organizers and pitch managers alike",
+                    moreSubtitle: "FaltaUm combines instant pitch booking with a utility social network so you never cancel a match due to missing players.",
+                    audPlayers: "Players & Organizers",
+                    audManagers: "Pitch Managers",
+                    pCard1Title: "Book without phone calls",
+                    pCard1Desc: "Check real-time availability, compare turf types, prices, and facilities on one screen, and confirm your pitch in seconds.",
+                    pCard2Title: "Last-minute substitutes",
+                    pCard2Desc: "Short one or two players hours before kickoff? Send an open alert to verified players nearby to fill the squad.",
+                    pCard3Title: "Reputation & reliability",
+                    pCard3Desc: "Every player builds an attendance and punctuality track record, ensuring balanced matches with reliable teammates.",
+                    mCard1Title: "Centralized digital schedule",
+                    mCard1Desc: "Say goodbye to paper notebooks and scattered WhatsApp messages. Manage recurring and one-off bookings in one clean dashboard.",
+                    mCard2Title: "Fill off-peak hours",
+                    mCard2Desc: "Your venue's open time slots gain instant visibility among hundreds of active teams and players ready to book.",
+                    mCard3Title: "Zero last-minute cancellations",
+                    mCard3Desc: "Because organizers can recruit substitutes directly on the platform, matches go ahead and your venue protects its revenue.",
+                    moreCtaTitle: "Ready to step onto the pitch?",
+                    moreCtaSubtitle: "Watch the demo video or secure your priority spot on our launch waitlist.",
+                    moreBtnForm: "Pre-Register Now",
+                    moreBtnVideo: "Watch Demo Video",
+                    footerTagline: "Fewer calls. More football.",
+                    footerCopy: "© 2026 FaltaUm. All rights reserved.",
+                    modalSuccessTitle: "Pre-Registration Confirmed!",
+                    modalSuccessMsg: "Thank you for your interest in FaltaUm! We received your registration and will reach out as soon as early access opens.",
+                    modalErrorTitle: "Submission Error",
+                    modalErrorMsg: "We could not submit your pre-registration right now. Please check your internet connection and try again.",
+                    modalValidationTitle: "Incomplete Details",
+                    modalValidationMsg: "Please enter your full name and a valid email address before confirming.",
+                    modalClose: "Close"
                 }
-            },
-            en: {
-                pageTitle: 'FaltaUm — Fewer calls. More football.',
-                nav: {
-                    tagline: 'Bookings & Substitutes • Global Platform',
-                    home: 'Home',
-                    more: 'Learn More',
-                    cta: 'Pre-Register'
-                },
-                hero: {
-                    badge: 'Priority Access • Any City or Country',
-                    title: 'Fewer calls.<br class="sm:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-forest-900 to-emerald-600">More football.</span>',
-                    subtitle: 'Compare pitches, prices, and time slots in seconds, confirm players in one click, and recruit last-minute substitutes — or fill empty hours at your venue in any city.',
-                    ctaPrimary: 'Get Priority Access',
-                    ctaSecondary: 'Learn More'
-                },
-                video: {
-                    header: 'See how it works in 30 seconds',
-                    configBtn: 'Load Video (MP4 / Link)',
-                    localLabel: '1. Choose an MP4 file from your device:',
-                    localBtn: 'Select video file (.mp4)',
-                    urlLabel: '2. Or paste a YouTube / Vimeo / MP4 link:',
-                    applyBtn: 'Apply',
-                    pill: 'FaltaUm • 29s',
-                    coverTitle: 'Quick Walkthrough • FaltaUm',
-                    coverDesc: 'Click to see how to end endless phone calls to book pitches and make sure your match actually happens.',
-                    closeBtn: '✕ Close',
-                    footer: 'Walkthrough • FaltaUm',
-                    nextBtn: 'Next →',
-                    stepBadge: (curr, total) => `Step ${curr} of ${total}`,
-                    slides: [
-                        {
-                            title: 'No more unanswered phone calls',
-                            desc: 'Stop wasting half an hour calling venues just to find an available pitch for your weekly match.'
-                        },
-                        {
-                            title: 'Compare prices, turf types & free slots',
-                            desc: 'Browse real-time pitch availability in your area in one place and pick the best slot for your squad.'
-                        },
-                        {
-                            title: 'Recruit last-minute substitutes',
-                            desc: 'Someone dropped out two hours before kick-off? Send a quick alert to local players and complete your lineup.'
-                        },
-                        {
-                            title: 'Fewer calls. More football.',
-                            desc: 'Join our free priority waitlist today to get early access when FaltaUm launches.'
-                        }
-                    ]
-                },
-                form: {
-                    badge: 'Free Pre-Registration',
-                    title: 'Pre-Registration',
-                    subtitle: 'Get priority access as soon as we launch in your area.',
-                    profileLabel: 'Your profile',
-                    profilePlayer: 'Player',
-                    profileManager: 'Pitch Manager',
-                    nameLabel: 'Full name',
-                    namePlaceholder: 'e.g. Alex Carter',
-                    emailLabel: 'Email',
-                    emailPlaceholder: 'e.g. alex@email.com',
-                    submitBtn: 'Get Priority Access',
-                    submittingBtn: 'Submitting...',
-                    privacyNote: 'Your details are kept strictly confidential and used solely for FaltaUm priority launch access.',
-                    errName: 'Please enter your full name.',
-                    errEmail: 'Please enter a valid email address.',
-                    errNetwork: 'Could not submit your request right now. Please check your internet connection and try again.',
-                    successTitle: 'Pre-registration confirmed on FaltaUm!',
-                    successDesc: 'Thank you! We will reach out as soon as priority access opens.',
-                    resetBtn: '+ Register another contact',
-                    summaryProfile: 'Profile:',
-                    summaryName: 'Name:',
-                    summaryEmail: 'Email:',
-                    modalSuccessTitle: 'Pre-registration submitted successfully!',
-                    modalSuccessDesc: 'Your details have been added to the FaltaUm priority access list. We will reach out to you soon!',
-                    modalSuccessBtn: 'Got it',
-                    modalErrorTitle: 'Submission failed',
-                    modalErrorBtn: 'Try again'
-                },
-                more: {
-                    backBtn: '← Back to Home',
-                    title: 'How FaltaUm works',
-                    subtitle: 'A utility-first social network built to make sure every match happens — connecting players, organizers, and sports venues anywhere in the world.',
-                    tabPlayer: 'Players & Organizers',
-                    tabManager: 'Pitch Managers',
-                    playerBadge: 'Experience for Players & Organizers',
-                    playerHeading: 'From booking request to kick-off without group chat chaos.',
-                    p1Title: 'Real-Time Availability',
-                    p1Desc: 'Instantly check open pitch slots near you without calling multiple venues or waiting hours for a reply.',
-                    p2Title: 'Transparent Turf & Price Comparison',
-                    p2Desc: 'Easily compare artificial turf, indoor or outdoor courts, locker rooms, parking, and hourly rates before booking.',
-                    p3Title: 'WhatsApp Confirmation & Digital Deposit',
-                    p3Desc: 'Submit your request in one tap and receive instant confirmation with seamless digital deposit options.',
-                    p4Title: 'Last-Minute Substitute Alerts',
-                    p4Desc: 'Did someone cancel two hours before kick-off? Trigger an alert to available local players to fill the spot and save the game.',
-                    pFlowHeader: 'How it works in 3 steps',
-                    pStep1Title: 'Filter & compare',
-                    pStep1Desc: 'Pick format (5-a-side or 7-a-side), date, time, and surface type.',
-                    pStep2Title: 'Book in one click',
-                    pStep2Desc: 'Get fast confirmation and frictionless deposit payment details.',
-                    pStep3Title: 'Play without hiccups',
-                    pStep3Desc: 'Recruit subs effortlessly if someone drops out and hit the pitch.',
-                    managerBadge: 'Solution for Pitch Managers & Venue Owners',
-                    managerHeading: 'Digitize your calendar and turn empty slots into revenue.',
-                    m1Title: 'Fill Off-Peak Hours',
-                    m1Desc: 'Showcase lower-demand time slots to an active community of local squads and boost weekly utilization.',
-                    m2Title: 'Centralized Scheduling Dashboard',
-                    m2Desc: 'Manage recurring and one-off bookings in a clean web calendar, replacing paper notebooks and repetitive calls.',
-                    m3Title: 'Fewer No-Shows & Late Cancellations',
-                    m3Desc: 'Streamlined digital deposits and commitment rules protect your venue against last-minute dropouts.',
-                    m4Title: 'Simple, Scalable Onboarding',
-                    m4Desc: 'No complex hardware required. List your pitches in minutes and start receiving organized requests from ready-to-play teams.',
-                    mFlowHeader: 'How to onboard your venue',
-                    mStep1Title: 'List your pitches',
-                    mStep1Desc: 'Set rates, turf types, available hours, and booking rules.',
-                    mStep2Title: 'Receive validated requests',
-                    mStep2Desc: 'Fewer phone interruptions and a structured customer history.',
-                    mStep3Title: 'Maximize revenue',
-                    mStep3Desc: 'Fill open slots with help from the local player community.',
-                    ctaBoxTitle: 'Ready to try it out?',
-                    ctaBoxDesc: 'Watch the quick walkthrough video or join the free waitlist for priority launch access.',
-                    watchVideoBtn: '▶ Watch Video',
-                    preRegBtn: 'Join Priority Waitlist →'
-                },
-                footer: {
-                    slogan: 'Fewer calls. More football.',
-                    rights: '© 2026 FaltaUm — All rights reserved',
-                    privacy: 'Your details are confidential and used solely for priority launch access.'
-                }
+            };
+
+            function setText(id, text) {
+                var el = document.getElementById(id);
+                if (el) el.textContent = text;
             }
-        };
 
-        // Helper para obter chave aninhada de tradução (ex: 'hero.title')
-        function getNestedTranslation(obj, path) {
-            return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
-        }
+            window.setLanguage = function (lang) {
+                if (!translations[lang]) return;
+                currentLang = lang;
+                var t = translations[lang];
 
-        // ================= ALTERNAR IDIOMA (PT / EN) =================
-        function setLanguage(lang) {
-            if (!i18n[lang]) return;
-            currentLang = lang;
-            document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en';
-            document.title = i18n[lang].pageTitle;
+                document.documentElement.lang = lang === "pt" ? "pt-PT" : "en";
+                document.title = t.pageTitle;
 
-            // Atualizar botões PT | EN
-            const btnPt = document.getElementById('lang-btn-pt');
-            const btnEn = document.getElementById('lang-btn-en');
-            if (btnPt && btnEn) {
-                if (lang === 'pt') {
-                    btnPt.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all bg-white text-forest-900 shadow-xs';
-                    btnEn.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-slate-500 hover:text-slate-900';
+                // Atualizar estado visual dos botões PT | EN
+                var btnPt = document.getElementById("lang-btn-pt");
+                var btnEn = document.getElementById("lang-btn-en");
+                if (btnPt && btnEn) {
+                    if (lang === "pt") {
+                        btnPt.className = "px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all";
+                        btnEn.className = "px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all";
+                    } else {
+                        btnEn.className = "px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all";
+                        btnPt.className = "px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all";
+                    }
+                }
+
+                // Navegação e Hero
+                setText("tab-btn-home", t.tabHome);
+                setText("tab-btn-more", t.tabMore);
+                setText("nav-cta-btn", t.navCta);
+                setText("hero-badge", t.heroBadge);
+                var heroTitleEl = document.getElementById("hero-title");
+                if (heroTitleEl) heroTitleEl.innerHTML = t.heroTitleHtml;
+                setText("hero-subtitle", t.heroSubtitle);
+                setText("hero-btn-primary", t.heroBtnPrimary);
+                setText("hero-btn-secondary", t.heroBtnSecondary);
+
+                // Vídeo
+                setText("video-caption", t.videoCaption);
+                setText("video-tag", t.videoTag);
+
+                // Formulário
+                setText("form-badge", t.formBadge);
+                setText("form-title", t.formTitle);
+                setText("form-subtitle", t.formSubtitle);
+                setText("label-profile", t.labelProfile);
+                setText("role-title-player", t.roleTitlePlayer);
+                setText("role-desc-player", t.roleDescPlayer);
+                setText("role-title-manager", t.roleTitleManager);
+                setText("role-desc-manager", t.roleDescManager);
+                setText("label-name", t.labelName);
+                setText("label-email", t.labelEmail);
+                setText("submit-btn-text", t.submitBtn);
+                setText("form-privacy-note", t.privacyNote);
+
+                var inputName = document.getElementById("input-name");
+                var inputEmail = document.getElementById("input-email");
+                if (inputName) inputName.placeholder = t.placeholderName;
+                if (inputEmail) inputEmail.placeholder = t.placeholderEmail;
+
+                // Aba Saber Mais
+                setText("more-badge", t.moreBadge);
+                setText("more-title", t.moreTitle);
+                setText("more-subtitle", t.moreSubtitle);
+                setText("aud-btn-players", t.audPlayers);
+                setText("aud-btn-managers", t.audManagers);
+                setText("p-card1-title", t.pCard1Title);
+                setText("p-card1-desc", t.pCard1Desc);
+                setText("p-card2-title", t.pCard2Title);
+                setText("p-card2-desc", t.pCard2Desc);
+                setText("p-card3-title", t.pCard3Title);
+                setText("p-card3-desc", t.pCard3Desc);
+                setText("m-card1-title", t.mCard1Title);
+                setText("m-card1-desc", t.mCard1Desc);
+                setText("m-card2-title", t.mCard2Title);
+                setText("m-card2-desc", t.mCard2Desc);
+                setText("m-card3-title", t.mCard3Title);
+                setText("m-card3-desc", t.mCard3Desc);
+                setText("more-cta-title", t.moreCtaTitle);
+                setText("more-cta-subtitle", t.moreCtaSubtitle);
+                setText("more-btn-form", t.moreBtnForm);
+                setText("more-btn-video", t.moreBtnVideo);
+
+                // Rodapé
+                setText("footer-tagline", t.footerTagline);
+                setText("footer-copy", t.footerCopy);
+
+                // Atualizar modal se estiver visível
+                var modal = document.getElementById("feedback-modal");
+                if (modal && !modal.classList.contains("hidden") && lastModalType) {
+                    window.openFeedbackModal(lastModalType);
+                }
+            };
+
+            window.switchMainTab = function (tabName, scrollTop) {
+                var viewHome = document.getElementById("view-home");
+                var viewMore = document.getElementById("view-more");
+                var btnHome = document.getElementById("tab-btn-home");
+                var btnMore = document.getElementById("tab-btn-more");
+
+                if (!viewHome || !viewMore || !btnHome || !btnMore) return;
+
+                if (tabName === "more") {
+                    viewHome.classList.add("hidden");
+                    viewMore.classList.remove("hidden");
+
+                    btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all";
+                    btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
                 } else {
-                    btnEn.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-bold transition-all bg-white text-forest-900 shadow-xs';
-                    btnPt.className = 'px-2 py-1 rounded-md text-[11px] sm:text-xs font-semibold transition-all text-slate-500 hover:text-slate-900';
+                    viewMore.classList.add("hidden");
+                    viewHome.classList.remove("hidden");
+
+                    btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all";
+                    btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
                 }
-            }
 
-            // Traduzir textos simples (data-i18n)
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                const val = getNestedTranslation(i18n[lang], key);
-                if (typeof val === 'string') {
-                    el.textContent = val;
+                if (scrollTop) {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                 }
-            });
+            };
 
-            // Traduzir blocos com HTML (data-i18n-html)
-            document.querySelectorAll('[data-i18n-html]').forEach(el => {
-                const key = el.getAttribute('data-i18n-html');
-                const val = getNestedTranslation(i18n[lang], key);
-                if (typeof val === 'string') {
-                    el.innerHTML = val;
-                }
-            });
+            window.scrollToForm = function () {
+                window.switchMainTab("home", false);
+                setTimeout(function () {
+                    var formSection = document.getElementById("pre-inscricao");
+                    if (formSection) {
+                        formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                }, 40);
+            };
 
-            // Atualizar placeholders dos inputs existentes
-            const fullNameInput = document.getElementById('fullName');
-            const emailInput = document.getElementById('email');
-            if (fullNameInput) fullNameInput.placeholder = i18n[lang].form.namePlaceholder;
-            if (emailInput) emailInput.placeholder = i18n[lang].form.emailPlaceholder;
+            window.scrollToVideo = function () {
+                window.switchMainTab("home", false);
+                setTimeout(function () {
+                    var videoSection = document.getElementById("video-section");
+                    if (videoSection) {
+                        videoSection.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }
+                }, 40);
+            };
 
-            // Atualizar storyboard caso esteja visível
-            const storyboardEl = document.getElementById('video-storyboard-player');
-            if (storyboardEl && !storyboardEl.classList.contains('hidden')) {
-                renderStorySlide();
-            }
+            window.switchAudience = function (audience) {
+                var btnPlayers = document.getElementById("aud-btn-players");
+                var btnManagers = document.getElementById("aud-btn-managers");
+                var contentPlayers = document.getElementById("aud-content-players");
+                var contentManagers = document.getElementById("aud-content-managers");
 
-            // Atualizar modal caso esteja aberto
-            const modalEl = document.getElementById('feedback-modal');
-            if (lastModalState && modalEl && !modalEl.classList.contains('hidden')) {
-                renderFeedbackModal(lastModalState.type, lastModalState.customDetail);
-            }
-        }
+                if (!btnPlayers || !btnManagers || !contentPlayers || !contentManagers) return;
 
-        // ================= NAVEGAÇÃO ENTRE ABAS PRINCIPAIS =================
-        function switchMainTab(tabName, scrollToTop) {
-            const viewHome = document.getElementById('view-home');
-            const viewMore = document.getElementById('view-more');
-            const navHome = document.getElementById('nav-tab-home');
-            const navMore = document.getElementById('nav-tab-more');
+                if (audience === "managers") {
+                    contentPlayers.classList.add("hidden");
+                    contentPlayers.classList.remove("grid");
+                    contentManagers.classList.remove("hidden");
+                    contentManagers.classList.add("grid");
 
-            if (!viewHome || !viewMore) return;
-
-            if (tabName === 'more') {
-                viewHome.classList.add('hidden');
-                viewMore.classList.remove('hidden');
-                if (navMore) {
-                    navMore.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-forest-900 shadow-xs';
-                }
-                if (navHome) {
-                    navHome.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-                }
-            } else {
-                viewMore.classList.add('hidden');
-                viewHome.classList.remove('hidden');
-                if (navHome) {
-                    navHome.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-forest-900 shadow-xs';
-                }
-                if (navMore) {
-                    navMore.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-                }
-            }
-
-            if (scrollToTop) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        // Navegar diretamente para o formulário de pré-inscrição (de qualquer aba)
-        function goToPreRegistration() {
-            switchMainTab('home', false);
-            requestAnimationFrame(() => {
-                const target = document.getElementById('pre-inscricao');
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                const nameField = document.getElementById('fullName');
-                if (nameField) {
-                    setTimeout(() => nameField.focus({ preventScroll: true }), 450);
-                }
-            });
-        }
-
-        // Voltar da aba "Saber Mais" diretamente para o leitor de vídeo na aba "Início"
-        function watchVideoFromMore() {
-            switchMainTab('home', false);
-            requestAnimationFrame(() => {
-                const videoSec = document.getElementById('video-section');
-                if (videoSec) {
-                    videoSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                playSelectedVideo();
-            });
-        }
-
-        // ================= ALTERNAR PERFIL NA ABA "SABER MAIS" E NO FORMULÁRIO =================
-        function selectAudience(role, syncForm) {
-            currentAudience = role === 'manager' ? 'manager' : 'player';
-
-            const tabPlayer = document.getElementById('tab-player');
-            const tabManager = document.getElementById('tab-manager');
-            const panelPlayer = document.getElementById('panel-player');
-            const panelManager = document.getElementById('panel-manager');
-
-            if (tabPlayer && tabManager && panelPlayer && panelManager) {
-                if (currentAudience === 'player') {
-                    tabPlayer.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest-900 text-white shadow-sm';
-                    tabPlayer.setAttribute('aria-selected', 'true');
-                    tabManager.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-50';
-                    tabManager.setAttribute('aria-selected', 'false');
-                    panelPlayer.classList.remove('hidden');
-                    panelManager.classList.add('hidden');
+                    btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all";
+                    btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
                 } else {
-                    tabManager.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-forest-900 text-white shadow-sm';
-                    tabManager.setAttribute('aria-selected', 'true');
-                    tabPlayer.className = 'flex items-center justify-center gap-2 py-3 px-3 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-50';
-                    tabPlayer.setAttribute('aria-selected', 'false');
-                    panelManager.classList.remove('hidden');
-                    panelPlayer.classList.add('hidden');
+                    contentManagers.classList.add("hidden");
+                    contentManagers.classList.remove("grid");
+                    contentPlayers.classList.remove("hidden");
+                    contentPlayers.classList.add("grid");
+
+                    btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all";
+                    btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
                 }
-            }
+            };
 
-            if (syncForm) {
-                syncFormRadio(currentAudience);
-            }
-        }
+            window.selectFormRole = function (roleValue) {
+                selectedRole = roleValue;
 
-        function syncFormRadio(role) {
-            const radioInput = document.querySelector(`input[name="profile"][value="${role}"]`);
-            if (radioInput) radioInput.checked = true;
+                var cardPlayer = document.getElementById("role-card-player");
+                var cardManager = document.getElementById("role-card-manager");
+                var dotPlayer = document.getElementById("role-dot-player");
+                var dotManager = document.getElementById("role-dot-manager");
 
-            const cardPlayer = document.getElementById('radio-card-player');
-            const cardManager = document.getElementById('radio-card-manager');
-            if (cardPlayer && cardManager) {
-                if (role === 'player') {
-                    cardPlayer.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-forest-900 bg-emerald-50/40 transition-all';
-                    cardManager.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all';
+                if (!cardPlayer || !cardManager || !dotPlayer || !dotManager) return;
+
+                var radioPlayer = cardPlayer.querySelector('input[type="radio"]');
+                var radioManager = cardManager.querySelector('input[type="radio"]');
+
+                if (roleValue === "Gestor de Campo") {
+                    if (radioManager) radioManager.checked = true;
+                    cardManager.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all select-none";
+                    cardPlayer.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all select-none";
+
+                    dotManager.className = "w-5 h-5 rounded-full border-2 border-emerald-500 flex items-center justify-center shrink-0";
+                    dotManager.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>';
+
+                    dotPlayer.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0";
+                    dotPlayer.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>';
                 } else {
-                    cardManager.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-forest-900 bg-emerald-50/40 transition-all';
-                    cardPlayer.className = 'cursor-pointer flex items-center gap-2.5 p-3 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all';
+                    if (radioPlayer) radioPlayer.checked = true;
+                    cardPlayer.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all select-none";
+                    cardManager.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all select-none";
+
+                    dotPlayer.className = "w-5 h-5 rounded-full border-2 border-emerald-500 flex items-center justify-center shrink-0";
+                    dotPlayer.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>';
+
+                    dotManager.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0";
+                    dotManager.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>';
                 }
-            }
-        }
+            };
 
-        function syncProfileFromForm(role) {
-            syncFormRadio(role);
-            selectAudience(role, false);
-        }
+            window.openFeedbackModal = function (type) {
+                lastModalType = type;
+                var t = translations[currentLang];
+                var modal = document.getElementById("feedback-modal");
+                var iconSuccess = document.getElementById("modal-icon-success");
+                var iconError = document.getElementById("modal-icon-error");
+                var titleEl = document.getElementById("modal-title");
+                var msgEl = document.getElementById("modal-message");
+                var closeBtn = document.getElementById("modal-close-btn");
 
-        // ================= CONTROLOS DO LEITOR DE VÍDEO ÚNICO =================
-        function toggleVideoConfig() {
-            const bar = document.getElementById('video-config-bar');
-            if (bar) bar.classList.toggle('hidden');
-        }
+                if (!modal || !iconSuccess || !iconError || !titleEl || !msgEl || !closeBtn) return;
 
-        function playSelectedVideo() {
-            if (activeVideoUrl) {
-                playVideoSource(activeVideoUrl);
-            } else {
-                startDemoStoryboard();
-            }
-        }
-
-        function loadLocalVideo(event) {
-            const file = event.target && event.target.files ? event.target.files[0] : null;
-            if (!file) return;
-            activeVideoUrl = URL.createObjectURL(file);
-            const configBar = document.getElementById('video-config-bar');
-            if (configBar) configBar.classList.add('hidden');
-            playVideoSource(activeVideoUrl);
-        }
-
-        function loadExternalVideoUrl() {
-            const input = document.getElementById('video-url-input');
-            const rawUrl = input ? input.value.trim() : '';
-            if (!rawUrl) return;
-            activeVideoUrl = rawUrl;
-            const configBar = document.getElementById('video-config-bar');
-            if (configBar) configBar.classList.add('hidden');
-            playVideoSource(activeVideoUrl);
-        }
-
-        function getEmbedUrl(url) {
-            // YouTube (watch, youtu.be, shorts, embed)
-            const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-            if (ytMatch && ytMatch[1]) {
-                return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`;
-            }
-            // Vimeo
-            const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-            if (vimeoMatch && vimeoMatch[1]) {
-                return `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`;
-            }
-            return null;
-        }
-
-        function playVideoSource(url) {
-            stopDemoStoryboard(true);
-            const fallback = document.getElementById('video-preview-fallback');
-            const html5Player = document.getElementById('html5-video-player');
-            const iframePlayer = document.getElementById('iframe-video-player');
-
-            if (fallback) fallback.classList.add('hidden');
-
-            const embedUrl = getEmbedUrl(url);
-            if (embedUrl && iframePlayer) {
-                if (html5Player) {
-                    html5Player.pause();
-                    html5Player.classList.add('hidden');
+                if (type === "success") {
+                    iconSuccess.classList.remove("hidden");
+                    iconError.classList.add("hidden");
+                    titleEl.textContent = t.modalSuccessTitle;
+                    msgEl.textContent = t.modalSuccessMsg;
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base transition-all";
+                } else if (type === "validation") {
+                    iconSuccess.classList.add("hidden");
+                    iconError.classList.remove("hidden");
+                    titleEl.textContent = t.modalValidationTitle;
+                    msgEl.textContent = t.modalValidationMsg;
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all";
+                } else {
+                    iconSuccess.classList.add("hidden");
+                    iconError.classList.remove("hidden");
+                    titleEl.textContent = t.modalErrorTitle;
+                    msgEl.textContent = t.modalErrorMsg;
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm sm:text-base transition-all";
                 }
-                iframePlayer.src = embedUrl;
-                iframePlayer.classList.remove('hidden');
-            } else if (html5Player) {
-                if (iframePlayer) {
-                    iframePlayer.src = '';
-                    iframePlayer.classList.add('hidden');
-                }
-                html5Player.src = url;
-                html5Player.classList.remove('hidden');
-                html5Player.play().catch(() => {});
-            }
-        }
 
-        function startDemoStoryboard() {
-            const fallback = document.getElementById('video-preview-fallback');
-            const storyboard = document.getElementById('video-storyboard-player');
-            if (!fallback || !storyboard) return;
+                closeBtn.textContent = t.modalClose;
+                modal.classList.remove("hidden");
+            };
 
-            fallback.classList.add('hidden');
-            storyboard.classList.remove('hidden');
-            storyIndex = 0;
-            renderStorySlide();
+            window.closeFeedbackModal = function () {
+                var modal = document.getElementById("feedback-modal");
+                if (modal) modal.classList.add("hidden");
+            };
 
-            if (storyTimer) clearInterval(storyTimer);
-            storyTimer = setInterval(() => {
-                nextStorySlide();
-            }, 5500);
-        }
+            window.handleFormSubmit = function (event) {
+                event.preventDefault();
 
-        function renderStorySlide() {
-            const slides = i18n[currentLang].video.slides;
-            const slide = slides[storyIndex] || slides[0];
-            const badgeEl = document.getElementById('story-step-badge');
-            const numEl = document.getElementById('story-step-num');
-            const titleEl = document.getElementById('story-title');
-            const descEl = document.getElementById('story-desc');
-            const barEl = document.getElementById('story-progress-bar');
+                var t = translations[currentLang];
+                var nameInput = document.getElementById("input-name");
+                var emailInput = document.getElementById("input-email");
+                var submitBtn = document.getElementById("submit-btn");
+                var spinner = document.getElementById("submit-spinner");
+                var btnText = document.getElementById("submit-btn-text");
 
-            if (badgeEl) badgeEl.textContent = i18n[currentLang].video.stepBadge(storyIndex + 1, slides.length);
-            if (numEl) numEl.textContent = String(storyIndex + 1);
-            if (titleEl) titleEl.textContent = slide.title;
-            if (descEl) descEl.textContent = slide.desc;
-            if (barEl) barEl.style.width = `${((storyIndex + 1) / slides.length) * 100}%`;
-        }
+                var fullName = nameInput ? nameInput.value.trim() : "";
+                var email = emailInput ? emailInput.value.trim() : "";
+                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        function nextStorySlide() {
-            const total = i18n[currentLang].video.slides.length;
-            storyIndex = (storyIndex + 1) % total;
-            renderStorySlide();
-        }
-
-        function stopDemoStoryboard(keepFallbackHidden) {
-            if (storyTimer) {
-                clearInterval(storyTimer);
-                storyTimer = null;
-            }
-            const storyboard = document.getElementById('video-storyboard-player');
-            const fallback = document.getElementById('video-preview-fallback');
-            if (storyboard) storyboard.classList.add('hidden');
-            if (fallback && !keepFallbackHidden) fallback.classList.remove('hidden');
-        }
-
-        // ================= JANELA MODAL DE FEEDBACK (SUCESSO / ERRO) =================
-        function showFeedbackModal(type, customDetail) {
-            lastModalState = { type, customDetail };
-            renderFeedbackModal(type, customDetail);
-            const modal = document.getElementById('feedback-modal');
-            const btn = document.getElementById('modal-action-btn');
-            if (modal) modal.classList.remove('hidden');
-            if (btn) btn.focus();
-        }
-
-        function renderFeedbackModal(type, customDetail) {
-            const formDict = i18n[currentLang].form;
-            const iconSuccess = document.getElementById('modal-icon-success');
-            const iconError = document.getElementById('modal-icon-error');
-            const titleEl = document.getElementById('modal-title');
-            const messageEl = document.getElementById('modal-message');
-            const actionBtn = document.getElementById('modal-action-btn');
-
-            if (!iconSuccess || !iconError || !titleEl || !messageEl || !actionBtn) return;
-
-            if (type === 'success') {
-                iconSuccess.classList.remove('hidden');
-                iconError.classList.add('hidden');
-                titleEl.textContent = formDict.modalSuccessTitle;
-                messageEl.textContent = formDict.modalSuccessDesc;
-                actionBtn.textContent = formDict.modalSuccessBtn;
-                actionBtn.className = 'w-full py-3.5 px-6 rounded-2xl bg-forest-900 hover:bg-forest-800 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition-all';
-            } else {
-                iconSuccess.classList.add('hidden');
-                iconError.classList.remove('hidden');
-                titleEl.textContent = formDict.modalErrorTitle;
-                messageEl.textContent = customDetail || formDict.errNetwork;
-                actionBtn.textContent = formDict.modalErrorBtn;
-                actionBtn.className = 'w-full py-3.5 px-6 rounded-2xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-display font-bold text-sm sm:text-base shadow-md transition-all';
-            }
-        }
-
-        function closeFeedbackModal() {
-            const modal = document.getElementById('feedback-modal');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        function handleModalBackdropClick(event) {
-            if (event.target && event.target.id === 'feedback-modal') {
-                closeFeedbackModal();
-            }
-        }
-
-        document.addEventListener('keydown', function(event) {
-            const modal = document.getElementById('feedback-modal');
-            if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-                closeFeedbackModal();
-            }
-        });
-
-        function escapeHTML(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        // ================= SUBMISSÃO PRIVADA DE PRÉ-INSCRIÇÕES (FORMDATA) =================
-        const leadFormEl = document.getElementById('lead-form');
-        if (leadFormEl) {
-            leadFormEl.addEventListener('submit', async function(e) {
-                e.preventDefault();
-
-                const formDict = i18n[currentLang].form;
-                const errorBox = document.getElementById('form-error');
-                const errorText = document.getElementById('form-error-text');
-                const submitBtn = document.getElementById('submit-btn');
-                const submitBtnText = document.getElementById('submit-btn-text');
-
-                const checkedProfile = document.querySelector('input[name="profile"]:checked');
-                const profileKey = checkedProfile ? checkedProfile.value : 'player';
-                const profileLabel = profileKey === 'manager' ? formDict.profileManager : formDict.profilePlayer;
-                const fullName = document.getElementById('fullName').value.trim();
-                const email = document.getElementById('email').value.trim();
-
-                if (!fullName) {
-                    if (errorText) errorText.textContent = formDict.errName;
-                    if (errorBox) errorBox.classList.remove('hidden');
-                    document.getElementById('fullName').focus();
+                if (!fullName || !emailRegex.test(email)) {
+                    window.openFeedbackModal("validation");
                     return;
                 }
 
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!email || !emailRegex.test(email)) {
-                    if (errorText) errorText.textContent = formDict.errEmail;
-                    if (errorBox) errorBox.classList.remove('hidden');
-                    document.getElementById('email').focus();
-                    return;
-                }
-
-                if (errorBox) errorBox.classList.add('hidden');
+                // Estado de carregamento
                 if (submitBtn) submitBtn.disabled = true;
-                if (submitBtnText) submitBtnText.textContent = formDict.submittingBtn;
+                if (spinner) spinner.classList.remove("hidden");
+                if (btnText) btnText.textContent = t.submittingBtn;
 
-                const formData = new FormData();
-                formData.append('Perfil', profileKey === 'manager' ? 'Gestor de Campo / Pitch Manager' : 'Jogador / Player');
-                formData.append('Nome', fullName);
-                formData.append('Email', email);
-                formData.append('Idioma', currentLang.toUpperCase());
-                formData.append('_subject', `Nova Pré-Inscrição FaltaUm: ${fullName}`);
+                var formData = new FormData();
+                formData.append("Perfil", selectedRole);
+                formData.append("Nome", fullName);
+                formData.append("Email", email);
+                formData.append("Idioma", currentLang.toUpperCase());
 
-                try {
-                    if (FORM_ENDPOINT_URL && FORM_ENDPOINT_URL.trim() !== '') {
-                        const response = await fetch(FORM_ENDPOINT_URL.trim(), {
-                            method: 'POST',
-                            headers: {
-                                'Accept': 'application/json'
-                            },
-                            body: formData
-                        });
-
-                        if (!response.ok) {
-                            let serverMessage = '';
-                            try {
-                                const errData = await response.json();
-                                if (errData && Array.isArray(errData.errors) && errData.errors.length > 0) {
-                                    serverMessage = errData.errors.map(err => err.message).join(' ');
-                                }
-                            } catch (parseErr) {}
-                            throw new Error(serverMessage || formDict.errNetwork);
-                        }
+                fetch(FORMSPREE_ENDPOINT, {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        "Accept": "application/json"
                     }
-
-                    const summaryEl = document.getElementById('submission-summary');
-                    if (summaryEl) {
-                        summaryEl.innerHTML = `
-                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryProfile)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(profileLabel)}</span></div>
-                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryName)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(fullName)}</span></div>
-                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">${escapeHTML(formDict.summaryEmail)}</span><span class="font-semibold text-slate-900 text-right">${escapeHTML(email)}</span></div>
-                        `;
+                })
+                .then(function (response) {
+                    if (response.ok) {
+                        if (nameInput) nameInput.value = "";
+                        if (emailInput) emailInput.value = "";
+                        window.selectFormRole("Jogador");
+                        window.openFeedbackModal("success");
+                    } else {
+                        window.openFeedbackModal("error");
                     }
-
-                    leadFormEl.classList.add('hidden');
-                    const successState = document.getElementById('success-state');
-                    if (successState) successState.classList.remove('hidden');
-                    showFeedbackModal('success');
-                } catch (err) {
-                    const detailMsg = err && err.message ? err.message : formDict.errNetwork;
-                    if (errorText) errorText.textContent = detailMsg;
-                    if (errorBox) errorBox.classList.remove('hidden');
-                    showFeedbackModal('error', detailMsg);
-                } finally {
+                })
+                .catch(function () {
+                    window.openFeedbackModal("error");
+                })
+                .finally(function () {
                     if (submitBtn) submitBtn.disabled = false;
-                    if (submitBtnText) submitBtnText.textContent = i18n[currentLang].form.submitBtn;
+                    if (spinner) spinner.classList.add("hidden");
+                    if (btnText) btnText.textContent = translations[currentLang].submitBtn;
+                });
+            };
+
+            // Fechar modal ao clicar fora do cartão ou carregar em Escape
+            document.addEventListener("click", function (e) {
+                var modal = document.getElementById("feedback-modal");
+                if (modal && e.target === modal) {
+                    window.closeFeedbackModal();
                 }
             });
-        }
 
-        function resetForm() {
-            const form = document.getElementById('lead-form');
-            const successState = document.getElementById('success-state');
-            if (form) {
-                form.reset();
-                form.classList.remove('hidden');
-            }
-            syncFormRadio('player');
-            if (successState) successState.classList.add('hidden');
-        }
-
-        // Inicializar estado padrão
-        setLanguage('pt');
-        syncFormRadio('player');
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    window.closeFeedbackModal();
+                }
+            });
+        })();
     </script>
 </body>
 </html>
