@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Fallback de segurança para garantir que elementos ocultos nunca bloqueiam cliques -->
+    <!-- Garante que elementos ocultos (como o modal) nunca bloqueiam cliques -->
     <style>
         .hidden { display: none !important; }
     </style>
@@ -50,7 +50,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
             
             <!-- Logótipo BoraJogar -->
-            <button type="button" id="logo-btn" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <button type="button" id="logo-btn" class="flex items-center gap-2.5 text-left group focus:outline-none cursor-pointer">
                 <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shadow-emerald-500/25 group-hover:bg-emerald-600 transition-colors">
                     <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
@@ -65,10 +65,10 @@
 
             <!-- Navegação Central (Abas Início / Saber Mais) -->
             <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
-                <button type="button" id="tab-btn-home" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all">
+                <button type="button" id="tab-btn-home" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
                     Início
                 </button>
-                <button type="button" id="tab-btn-more" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                <button type="button" id="tab-btn-more" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
                     Saber Mais
                 </button>
             </nav>
@@ -76,15 +76,15 @@
             <!-- Controlos Direita: Seletor Idioma PT | EN e Botão CTA -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80" role="group" aria-label="Language switcher">
-                    <button type="button" id="lang-btn-pt" class="px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all">
+                    <button type="button" id="lang-btn-pt" class="px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
                         PT
                     </button>
-                    <button type="button" id="lang-btn-en" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">
+                    <button type="button" id="lang-btn-en" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all cursor-pointer">
                         EN
                     </button>
                 </div>
 
-                <button type="button" id="nav-cta-btn" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-emerald-500/20 transition-all">
+                <button type="button" id="nav-cta-btn" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-emerald-500/20 transition-all cursor-pointer">
                     Pré-Inscrever
                 </button>
             </div>
@@ -114,10 +114,10 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                        <button type="button" id="hero-btn-primary" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all">
+                        <button type="button" id="hero-btn-primary" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all cursor-pointer">
                             Garantir Acesso Prioritário
                         </button>
-                        <button type="button" id="hero-btn-secondary" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-base border border-slate-200 shadow-sm transition-all">
+                        <button type="button" id="hero-btn-secondary" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-base border border-slate-200 shadow-sm transition-all cursor-pointer">
                             Saber Mais
                         </button>
                     </div>
@@ -246,7 +246,7 @@
                             <button
                                 type="submit"
                                 id="submit-btn"
-                                class="w-full py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed"
+                                class="w-full py-3.5 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-2.5 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                             >
                                 <svg id="submit-spinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -285,10 +285,10 @@
                     <!-- Alternador de Audiência -->
                     <div class="flex justify-center mb-10">
                         <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/70 border border-slate-200">
-                            <button type="button" id="aud-btn-players" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all">
+                            <button type="button" id="aud-btn-players" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
                                 Jogadores & Organizadores
                             </button>
-                            <button type="button" id="aud-btn-managers" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                            <button type="button" id="aud-btn-managers" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
                                 Gestores de Campos
                             </button>
                         </div>
@@ -397,10 +397,10 @@
                             Vê o vídeo de demonstração ou garante já o teu acesso prioritário na lista de lançamento.
                         </p>
                         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                            <button type="button" id="more-btn-form" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+                            <button type="button" id="more-btn-form" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow-sm transition-all cursor-pointer">
                                 Fazer Pré-Inscrição
                             </button>
-                            <button type="button" id="more-btn-video" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-sm sm:text-base transition-all">
+                            <button type="button" id="more-btn-video" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-sm sm:text-base transition-all cursor-pointer">
                                 Ver Vídeo de Demonstração
                             </button>
                         </div>
@@ -430,14 +430,12 @@
     <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center transform transition-all" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             
-            <!-- Ícone de Sucesso (Verde) -->
             <div id="modal-icon-success" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
                 </svg>
             </div>
 
-            <!-- Ícone de Erro (Vermelho) -->
             <div id="modal-icon-error" class="hidden w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-5">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1.5 1.5 0 004.09 19h15.82a1.5 1.5 0 001.3-2.14l-7.5-13a1.5 1.5 0 00-2.6 0z"></path>
@@ -451,7 +449,7 @@
                 Obrigado pelo teu interesse na BoraJogar! Entraremos em contacto assim que abrirmos os primeiros acessos.
             </p>
 
-            <button type="button" id="modal-close-btn" class="w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all">
+            <button type="button" id="modal-close-btn" class="w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer">
                 Fechar
             </button>
         </div>
@@ -459,7 +457,7 @@
 
     <!-- ================= LÓGICA JAVASCRIPT ================= -->
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
+        (function () {
             "use strict";
 
             var FORMSPREE_ENDPOINT = "https://formspree.io/f/mgaywpjw";
@@ -605,11 +603,11 @@
                 var btnEn = document.getElementById("lang-btn-en");
                 if (btnPt && btnEn) {
                     if (lang === "pt") {
-                        btnPt.className = "px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all";
-                        btnEn.className = "px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all";
+                        btnPt.className = "px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+                        btnEn.className = "px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all cursor-pointer";
                     } else {
-                        btnEn.className = "px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all";
-                        btnPt.className = "px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all";
+                        btnEn.className = "px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+                        btnPt.className = "px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all cursor-pointer";
                     }
                 }
 
@@ -687,13 +685,13 @@
                 if (tabName === "more") {
                     viewHome.classList.add("hidden");
                     viewMore.classList.remove("hidden");
-                    btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all";
-                    btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+                    btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+                    btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
                 } else {
                     viewMore.classList.add("hidden");
                     viewHome.classList.remove("hidden");
-                    btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all";
-                    btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
+                    btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+                    btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
                 }
 
                 if (scrollTop) {
@@ -730,15 +728,15 @@
                     contentPlayers.classList.remove("grid");
                     contentManagers.classList.remove("hidden");
                     contentManagers.classList.add("grid");
-                    btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all";
-                    btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
+                    btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+                    btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
                 } else {
                     contentManagers.classList.add("hidden");
                     contentManagers.classList.remove("grid");
                     contentPlayers.classList.remove("hidden");
                     contentPlayers.classList.add("grid");
-                    btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all";
-                    btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
+                    btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer";
+                    btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer";
                 }
             }
 
@@ -791,19 +789,19 @@
                     iconError.classList.add("hidden");
                     titleEl.textContent = t.modalSuccessTitle;
                     msgEl.textContent = t.modalSuccessMsg;
-                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base transition-all";
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer";
                 } else if (type === "validation") {
                     iconSuccess.classList.add("hidden");
                     iconError.classList.remove("hidden");
                     titleEl.textContent = t.modalValidationTitle;
                     msgEl.textContent = t.modalValidationMsg;
-                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all";
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer";
                 } else {
                     iconSuccess.classList.add("hidden");
                     iconError.classList.remove("hidden");
                     titleEl.textContent = t.modalErrorTitle;
                     msgEl.textContent = t.modalErrorMsg;
-                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm sm:text-base transition-all";
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm sm:text-base transition-all cursor-pointer";
                 }
 
                 closeBtn.textContent = t.modalClose;
@@ -869,37 +867,46 @@
                 });
             }
 
-            // Ligar todos os eventos com addEventListener
-            document.getElementById("logo-btn").addEventListener("click", function () { switchMainTab("home", true); });
-            document.getElementById("tab-btn-home").addEventListener("click", function () { switchMainTab("home", true); });
-            document.getElementById("tab-btn-more").addEventListener("click", function () { switchMainTab("more", true); });
-            document.getElementById("lang-btn-pt").addEventListener("click", function () { setLanguage("pt"); });
-            document.getElementById("lang-btn-en").addEventListener("click", function () { setLanguage("en"); });
-            document.getElementById("nav-cta-btn").addEventListener("click", scrollToForm);
-            document.getElementById("hero-btn-primary").addEventListener("click", scrollToForm);
-            document.getElementById("hero-btn-secondary").addEventListener("click", function () { switchMainTab("more", true); });
-            document.getElementById("aud-btn-players").addEventListener("click", function () { switchAudience("players"); });
-            document.getElementById("aud-btn-managers").addEventListener("click", function () { switchAudience("managers"); });
-            document.getElementById("more-btn-form").addEventListener("click", scrollToForm);
-            document.getElementById("more-btn-video").addEventListener("click", scrollToVideo);
-            document.getElementById("role-card-player").addEventListener("click", function () { selectFormRole("Jogador"); });
-            document.getElementById("role-card-manager").addEventListener("click", function () { selectFormRole("Gestor de Campo"); });
-            document.getElementById("prereg-form").addEventListener("submit", handleFormSubmit);
-            document.getElementById("modal-close-btn").addEventListener("click", closeFeedbackModal);
+            function bind(id, evt, handler) {
+                var el = document.getElementById(id);
+                if (el) el.addEventListener(evt, handler);
+            }
 
-            document.addEventListener("click", function (e) {
-                var modal = document.getElementById("feedback-modal");
-                if (modal && e.target === modal) {
-                    closeFeedbackModal();
-                }
-            });
+            function init() {
+                bind("logo-btn", "click", function () { switchMainTab("home", true); });
+                bind("tab-btn-home", "click", function () { switchMainTab("home", true); });
+                bind("tab-btn-more", "click", function () { switchMainTab("more", true); });
+                bind("lang-btn-pt", "click", function () { setLanguage("pt"); });
+                bind("lang-btn-en", "click", function () { setLanguage("en"); });
+                bind("nav-cta-btn", "click", scrollToForm);
+                bind("hero-btn-primary", "click", scrollToForm);
+                bind("hero-btn-secondary", "click", function () { switchMainTab("more", true); });
+                bind("aud-btn-players", "click", function () { switchAudience("players"); });
+                bind("aud-btn-managers", "click", function () { switchAudience("managers"); });
+                bind("more-btn-form", "click", scrollToForm);
+                bind("more-btn-video", "click", scrollToVideo);
+                bind("role-card-player", "click", function () { selectFormRole("Jogador"); });
+                bind("role-card-manager", "click", function () { selectFormRole("Gestor de Campo"); });
+                bind("prereg-form", "submit", handleFormSubmit);
+                bind("modal-close-btn", "click", closeFeedbackModal);
 
-            document.addEventListener("keydown", function (e) {
-                if (e.key === "Escape") {
-                    closeFeedbackModal();
-                }
-            });
-        });
+                document.addEventListener("click", function (e) {
+                    var modal = document.getElementById("feedback-modal");
+                    if (modal && e.target === modal) closeFeedbackModal();
+                });
+
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape") closeFeedbackModal();
+                });
+            }
+
+            // Garante que os botões são ligados mesmo que o DOM já tenha carregado
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
     </script>
 </body>
 </html>
