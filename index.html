@@ -10,6 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Fallback de segurança para garantir que elementos ocultos nunca bloqueiam cliques -->
+    <style>
+        .hidden { display: none !important; }
+    </style>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -45,9 +50,8 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
             
             <!-- Logótipo BoraJogar -->
-            <button type="button" onclick="window.switchMainTab('home', true)" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <button type="button" id="logo-btn" class="flex items-center gap-2.5 text-left group focus:outline-none">
                 <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center shadow-sm shadow-emerald-500/25 group-hover:bg-emerald-600 transition-colors">
-                    <!-- Ícone geométrico minimalista de campo de futebol -->
                     <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
                         <line x1="12" y1="4" x2="12" y2="20"></line>
@@ -61,10 +65,10 @@
 
             <!-- Navegação Central (Abas Início / Saber Mais) -->
             <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
-                <button type="button" id="tab-btn-home" onclick="window.switchMainTab('home', true)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all">
+                <button type="button" id="tab-btn-home" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all">
                     Início
                 </button>
-                <button type="button" id="tab-btn-more" onclick="window.switchMainTab('more', true)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                <button type="button" id="tab-btn-more" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
                     Saber Mais
                 </button>
             </nav>
@@ -72,15 +76,15 @@
             <!-- Controlos Direita: Seletor Idioma PT | EN e Botão CTA -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200/80" role="group" aria-label="Language switcher">
-                    <button type="button" id="lang-btn-pt" onclick="window.setLanguage('pt')" class="px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all">
+                    <button type="button" id="lang-btn-pt" class="px-2 py-1 rounded-md text-xs font-bold bg-white text-slate-900 shadow-sm transition-all">
                         PT
                     </button>
-                    <button type="button" id="lang-btn-en" onclick="window.setLanguage('en')" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">
+                    <button type="button" id="lang-btn-en" class="px-2 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">
                         EN
                     </button>
                 </div>
 
-                <button type="button" id="nav-cta-btn" onclick="window.scrollToForm()" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-emerald-500/20 transition-all">
+                <button type="button" id="nav-cta-btn" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-emerald-500/20 transition-all">
                     Pré-Inscrever
                 </button>
             </div>
@@ -110,10 +114,10 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                        <button type="button" id="hero-btn-primary" onclick="window.scrollToForm()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all">
+                        <button type="button" id="hero-btn-primary" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-semibold text-base shadow-md shadow-emerald-500/20 transition-all">
                             Garantir Acesso Prioritário
                         </button>
-                        <button type="button" id="hero-btn-secondary" onclick="window.switchMainTab('more', true)" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-base border border-slate-200 shadow-sm transition-all">
+                        <button type="button" id="hero-btn-secondary" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-base border border-slate-200 shadow-sm transition-all">
                             Saber Mais
                         </button>
                     </div>
@@ -174,16 +178,16 @@
                             </p>
                         </div>
 
-                        <form id="prereg-form" onsubmit="window.handleFormSubmit(event)" class="space-y-5" novalidate>
+                        <form id="prereg-form" class="space-y-5" novalidate>
                             
-                            <!-- Campo 1: Seleção de Perfil (Sem emojis) -->
+                            <!-- Campo 1: Seleção de Perfil -->
                             <div>
                                 <label id="label-profile" class="block text-sm font-semibold text-slate-800 mb-2">
                                     Qual é o teu perfil?
                                 </label>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <!-- Opção Jogador -->
-                                    <label id="role-card-player" onclick="window.selectFormRole('Jogador')" class="cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all select-none">
+                                    <label id="role-card-player" class="cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all select-none">
                                         <input type="radio" name="Perfil" value="Jogador" checked class="sr-only">
                                         <div>
                                             <span id="role-title-player" class="block font-semibold text-slate-900 text-sm sm:text-base">Jogador</span>
@@ -195,7 +199,7 @@
                                     </label>
 
                                     <!-- Opção Gestor de Campo -->
-                                    <label id="role-card-manager" onclick="window.selectFormRole('Gestor de Campo')" class="cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all select-none">
+                                    <label id="role-card-manager" class="cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all select-none">
                                         <input type="radio" name="Perfil" value="Gestor de Campo" class="sr-only">
                                         <div>
                                             <span id="role-title-manager" class="block font-semibold text-slate-900 text-sm sm:text-base">Gestor de Campo</span>
@@ -278,13 +282,13 @@
                         </p>
                     </div>
 
-                    <!-- Alternador de Audiência (Sem emojis) -->
+                    <!-- Alternador de Audiência -->
                     <div class="flex justify-center mb-10">
                         <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/70 border border-slate-200">
-                            <button type="button" id="aud-btn-players" onclick="window.switchAudience('players')" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all">
+                            <button type="button" id="aud-btn-players" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all">
                                 Jogadores & Organizadores
                             </button>
-                            <button type="button" id="aud-btn-managers" onclick="window.switchAudience('managers')" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                            <button type="button" id="aud-btn-managers" class="px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
                                 Gestores de Campos
                             </button>
                         </div>
@@ -292,7 +296,6 @@
 
                     <!-- Cartões: Jogadores & Organizadores -->
                     <div id="aud-content-players" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Card 1 -->
                         <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
                             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -308,7 +311,6 @@
                             </p>
                         </div>
 
-                        <!-- Card 2 -->
                         <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
                             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -323,7 +325,6 @@
                             </p>
                         </div>
 
-                        <!-- Card 3 -->
                         <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
                             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -341,7 +342,6 @@
 
                     <!-- Cartões: Gestores de Campos -->
                     <div id="aud-content-managers" class="hidden grid-cols-1 md:grid-cols-3 gap-6">
-                        <!-- Card 1 -->
                         <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
                             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -359,7 +359,6 @@
                             </p>
                         </div>
 
-                        <!-- Card 2 -->
                         <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
                             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -374,7 +373,6 @@
                             </p>
                         </div>
 
-                        <!-- Card 3 -->
                         <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm">
                             <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -399,10 +397,10 @@
                             Vê o vídeo de demonstração ou garante já o teu acesso prioritário na lista de lançamento.
                         </p>
                         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                            <button type="button" id="more-btn-form" onclick="window.scrollToForm()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+                            <button type="button" id="more-btn-form" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
                                 Fazer Pré-Inscrição
                             </button>
-                            <button type="button" id="more-btn-video" onclick="window.scrollToVideo()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-sm sm:text-base transition-all">
+                            <button type="button" id="more-btn-video" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-sm sm:text-base transition-all">
                                 Ver Vídeo de Demonstração
                             </button>
                         </div>
@@ -429,7 +427,7 @@
     </footer>
 
     <!-- ================= MODAL DE CONFIRMAÇÃO / ERRO ================= -->
-    <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
+    <div id="feedback-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center transform transition-all" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             
             <!-- Ícone de Sucesso (Verde) -->
@@ -453,7 +451,7 @@
                 Obrigado pelo teu interesse na BoraJogar! Entraremos em contacto assim que abrirmos os primeiros acessos.
             </p>
 
-            <button type="button" id="modal-close-btn" onclick="window.closeFeedbackModal()" class="w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all">
+            <button type="button" id="modal-close-btn" class="w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all">
                 Fechar
             </button>
         </div>
@@ -461,13 +459,13 @@
 
     <!-- ================= LÓGICA JAVASCRIPT ================= -->
     <script>
-        (function () {
+        document.addEventListener("DOMContentLoaded", function () {
             "use strict";
 
             var FORMSPREE_ENDPOINT = "https://formspree.io/f/mgaywpjw";
             var currentLang = "pt";
             var selectedRole = "Jogador";
-            var lastModalType = null; // "success" | "error" | "validation"
+            var lastModalType = null;
 
             var translations = {
                 pt: {
@@ -595,7 +593,7 @@
                 if (el) el.textContent = text;
             }
 
-            window.setLanguage = function (lang) {
+            function setLanguage(lang) {
                 if (!translations[lang]) return;
                 currentLang = lang;
                 var t = translations[lang];
@@ -603,7 +601,6 @@
                 document.documentElement.lang = lang === "pt" ? "pt-PT" : "en";
                 document.title = t.pageTitle;
 
-                // Atualizar estado visual dos botões PT | EN
                 var btnPt = document.getElementById("lang-btn-pt");
                 var btnEn = document.getElementById("lang-btn-en");
                 if (btnPt && btnEn) {
@@ -616,7 +613,6 @@
                     }
                 }
 
-                // Navegação e Hero
                 setText("tab-btn-home", t.tabHome);
                 setText("tab-btn-more", t.tabMore);
                 setText("nav-cta-btn", t.navCta);
@@ -627,12 +623,10 @@
                 setText("hero-btn-primary", t.heroBtnPrimary);
                 setText("hero-btn-secondary", t.heroBtnSecondary);
 
-                // Vídeo
                 setText("video-caption", t.videoCaption);
                 setText("video-fallback-link", t.videoFallback);
                 setText("video-tag", t.videoTag);
 
-                // Formulário
                 setText("form-badge", t.formBadge);
                 setText("form-title", t.formTitle);
                 setText("form-subtitle", t.formSubtitle);
@@ -651,7 +645,6 @@
                 if (inputName) inputName.placeholder = t.placeholderName;
                 if (inputEmail) inputEmail.placeholder = t.placeholderEmail;
 
-                // Aba Saber Mais
                 setText("more-badge", t.moreBadge);
                 setText("more-title", t.moreTitle);
                 setText("more-subtitle", t.moreSubtitle);
@@ -674,18 +667,16 @@
                 setText("more-btn-form", t.moreBtnForm);
                 setText("more-btn-video", t.moreBtnVideo);
 
-                // Rodapé
                 setText("footer-tagline", t.footerTagline);
                 setText("footer-copy", t.footerCopy);
 
-                // Atualizar modal se estiver visível
                 var modal = document.getElementById("feedback-modal");
                 if (modal && !modal.classList.contains("hidden") && lastModalType) {
-                    window.openFeedbackModal(lastModalType);
+                    openFeedbackModal(lastModalType);
                 }
-            };
+            }
 
-            window.switchMainTab = function (tabName, scrollTop) {
+            function switchMainTab(tabName, scrollTop) {
                 var viewHome = document.getElementById("view-home");
                 var viewMore = document.getElementById("view-more");
                 var btnHome = document.getElementById("tab-btn-home");
@@ -696,13 +687,11 @@
                 if (tabName === "more") {
                     viewHome.classList.add("hidden");
                     viewMore.classList.remove("hidden");
-
                     btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all";
                     btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
                 } else {
                     viewMore.classList.add("hidden");
                     viewHome.classList.remove("hidden");
-
                     btnHome.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition-all";
                     btnMore.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-all";
                 }
@@ -710,29 +699,25 @@
                 if (scrollTop) {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                 }
-            };
+            }
 
-            window.scrollToForm = function () {
-                window.switchMainTab("home", false);
+            function scrollToForm() {
+                switchMainTab("home", false);
                 setTimeout(function () {
                     var formSection = document.getElementById("pre-inscricao");
-                    if (formSection) {
-                        formSection.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }
+                    if (formSection) formSection.scrollIntoView({ behavior: "smooth", block: "start" });
                 }, 40);
-            };
+            }
 
-            window.scrollToVideo = function () {
-                window.switchMainTab("home", false);
+            function scrollToVideo() {
+                switchMainTab("home", false);
                 setTimeout(function () {
                     var videoSection = document.getElementById("video-section");
-                    if (videoSection) {
-                        videoSection.scrollIntoView({ behavior: "smooth", block: "center" });
-                    }
+                    if (videoSection) videoSection.scrollIntoView({ behavior: "smooth", block: "center" });
                 }, 40);
-            };
+            }
 
-            window.switchAudience = function (audience) {
+            function switchAudience(audience) {
                 var btnPlayers = document.getElementById("aud-btn-players");
                 var btnManagers = document.getElementById("aud-btn-managers");
                 var contentPlayers = document.getElementById("aud-content-players");
@@ -745,7 +730,6 @@
                     contentPlayers.classList.remove("grid");
                     contentManagers.classList.remove("hidden");
                     contentManagers.classList.add("grid");
-
                     btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all";
                     btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
                 } else {
@@ -753,10 +737,169 @@
                     contentManagers.classList.remove("grid");
                     contentPlayers.classList.remove("hidden");
                     contentPlayers.classList.add("grid");
-
                     btnPlayers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-sm transition-all";
                     btnManagers.className = "px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all";
                 }
-            };
+            }
 
-            window.selectFormRole = function (roleValue) {
+            function selectFormRole(roleValue) {
+                selectedRole = roleValue;
+
+                var cardPlayer = document.getElementById("role-card-player");
+                var cardManager = document.getElementById("role-card-manager");
+                var dotPlayer = document.getElementById("role-dot-player");
+                var dotManager = document.getElementById("role-dot-manager");
+
+                if (!cardPlayer || !cardManager || !dotPlayer || !dotManager) return;
+
+                var radioPlayer = cardPlayer.querySelector('input[type="radio"]');
+                var radioManager = cardManager.querySelector('input[type="radio"]');
+
+                if (roleValue === "Gestor de Campo") {
+                    if (radioManager) radioManager.checked = true;
+                    cardManager.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all select-none";
+                    cardPlayer.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all select-none";
+                    dotManager.className = "w-5 h-5 rounded-full border-2 border-emerald-500 flex items-center justify-center shrink-0";
+                    dotManager.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>';
+                    dotPlayer.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0";
+                    dotPlayer.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>';
+                } else {
+                    if (radioPlayer) radioPlayer.checked = true;
+                    cardPlayer.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 transition-all select-none";
+                    cardManager.className = "cursor-pointer relative flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition-all select-none";
+                    dotPlayer.className = "w-5 h-5 rounded-full border-2 border-emerald-500 flex items-center justify-center shrink-0";
+                    dotPlayer.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>';
+                    dotManager.className = "w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0";
+                    dotManager.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>';
+                }
+            }
+
+            function openFeedbackModal(type) {
+                lastModalType = type;
+                var t = translations[currentLang];
+                var modal = document.getElementById("feedback-modal");
+                var iconSuccess = document.getElementById("modal-icon-success");
+                var iconError = document.getElementById("modal-icon-error");
+                var titleEl = document.getElementById("modal-title");
+                var msgEl = document.getElementById("modal-message");
+                var closeBtn = document.getElementById("modal-close-btn");
+
+                if (!modal || !iconSuccess || !iconError || !titleEl || !msgEl || !closeBtn) return;
+
+                if (type === "success") {
+                    iconSuccess.classList.remove("hidden");
+                    iconError.classList.add("hidden");
+                    titleEl.textContent = t.modalSuccessTitle;
+                    msgEl.textContent = t.modalSuccessMsg;
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base transition-all";
+                } else if (type === "validation") {
+                    iconSuccess.classList.add("hidden");
+                    iconError.classList.remove("hidden");
+                    titleEl.textContent = t.modalValidationTitle;
+                    msgEl.textContent = t.modalValidationMsg;
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base transition-all";
+                } else {
+                    iconSuccess.classList.add("hidden");
+                    iconError.classList.remove("hidden");
+                    titleEl.textContent = t.modalErrorTitle;
+                    msgEl.textContent = t.modalErrorMsg;
+                    closeBtn.className = "w-full py-3 px-6 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm sm:text-base transition-all";
+                }
+
+                closeBtn.textContent = t.modalClose;
+                modal.classList.remove("hidden");
+            }
+
+            function closeFeedbackModal() {
+                var modal = document.getElementById("feedback-modal");
+                if (modal) modal.classList.add("hidden");
+            }
+
+            function handleFormSubmit(event) {
+                event.preventDefault();
+
+                var t = translations[currentLang];
+                var nameInput = document.getElementById("input-name");
+                var emailInput = document.getElementById("input-email");
+                var submitBtn = document.getElementById("submit-btn");
+                var spinner = document.getElementById("submit-spinner");
+                var btnText = document.getElementById("submit-btn-text");
+
+                var fullName = nameInput ? nameInput.value.trim() : "";
+                var email = emailInput ? emailInput.value.trim() : "";
+                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!fullName || !emailRegex.test(email)) {
+                    openFeedbackModal("validation");
+                    return;
+                }
+
+                if (submitBtn) submitBtn.disabled = true;
+                if (spinner) spinner.classList.remove("hidden");
+                if (btnText) btnText.textContent = t.submittingBtn;
+
+                var formData = new FormData();
+                formData.append("Perfil", selectedRole);
+                formData.append("Nome", fullName);
+                formData.append("Email", email);
+                formData.append("Idioma", currentLang.toUpperCase());
+
+                fetch(FORMSPREE_ENDPOINT, {
+                    method: "POST",
+                    body: formData,
+                    headers: { "Accept": "application/json" }
+                })
+                .then(function (response) {
+                    if (response.ok) {
+                        if (nameInput) nameInput.value = "";
+                        if (emailInput) emailInput.value = "";
+                        selectFormRole("Jogador");
+                        openFeedbackModal("success");
+                    } else {
+                        openFeedbackModal("error");
+                    }
+                })
+                .catch(function () {
+                    openFeedbackModal("error");
+                })
+                .finally(function () {
+                    if (submitBtn) submitBtn.disabled = false;
+                    if (spinner) spinner.classList.add("hidden");
+                    if (btnText) btnText.textContent = translations[currentLang].submitBtn;
+                });
+            }
+
+            // Ligar todos os eventos com addEventListener
+            document.getElementById("logo-btn").addEventListener("click", function () { switchMainTab("home", true); });
+            document.getElementById("tab-btn-home").addEventListener("click", function () { switchMainTab("home", true); });
+            document.getElementById("tab-btn-more").addEventListener("click", function () { switchMainTab("more", true); });
+            document.getElementById("lang-btn-pt").addEventListener("click", function () { setLanguage("pt"); });
+            document.getElementById("lang-btn-en").addEventListener("click", function () { setLanguage("en"); });
+            document.getElementById("nav-cta-btn").addEventListener("click", scrollToForm);
+            document.getElementById("hero-btn-primary").addEventListener("click", scrollToForm);
+            document.getElementById("hero-btn-secondary").addEventListener("click", function () { switchMainTab("more", true); });
+            document.getElementById("aud-btn-players").addEventListener("click", function () { switchAudience("players"); });
+            document.getElementById("aud-btn-managers").addEventListener("click", function () { switchAudience("managers"); });
+            document.getElementById("more-btn-form").addEventListener("click", scrollToForm);
+            document.getElementById("more-btn-video").addEventListener("click", scrollToVideo);
+            document.getElementById("role-card-player").addEventListener("click", function () { selectFormRole("Jogador"); });
+            document.getElementById("role-card-manager").addEventListener("click", function () { selectFormRole("Gestor de Campo"); });
+            document.getElementById("prereg-form").addEventListener("submit", handleFormSubmit);
+            document.getElementById("modal-close-btn").addEventListener("click", closeFeedbackModal);
+
+            document.addEventListener("click", function (e) {
+                var modal = document.getElementById("feedback-modal");
+                if (modal && e.target === modal) {
+                    closeFeedbackModal();
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") {
+                    closeFeedbackModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
